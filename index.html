@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة الدروس">
+<title>منصة الدروس — Mr. Islam Mahmoud</title>
+<style>
+:root{
+  --brand:#0f6b5c; --brand-d:#0b5448; --brand-l:#e6f2ef;
+  --accent:#e08a2e; --ok:#1f8a4c; --bad:#c0392b;
+  --ink:#16241f; --muted:#5d6f68; --line:#d8e3df; --bg:#f4f8f6;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:17px; line-height:1.6;
+  padding-bottom:64px; min-height:100vh;
+}
+a{color:var(--brand)}
+header.top{
+  background:linear-gradient(160deg,var(--brand) 0%,var(--brand-d) 100%);
+  color:#fff; padding:14px 16px; position:sticky; top:0; z-index:20;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+header.top h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+header.top .sub{font-size:12.5px;opacity:.85;margin-top:2px}
+header.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wrap{max-width:680px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(16,40,33,.05)}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16.5px;margin:0 0 8px}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:14px}
+.btn{
+  display:block;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;
+  font-family:inherit;font-size:17px;font-weight:700;padding:15px 16px;min-height:54px;
+  cursor:pointer;transition:filter .15s; margin-top:10px;
+}
+.btn:active{filter:brightness(.92)}
+.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn.alt{background:var(--accent)}
+.btn.small{width:auto;display:inline-block;min-height:42px;padding:9px 14px;font-size:15px;margin:0}
+.btn.danger{background:#fff;color:var(--bad);border:2px solid #f0c9c4}
+.btn:disabled{opacity:.5}
+input[type=text],input[type=password],input[type=number],textarea,select{
+  width:100%;font-family:inherit;font-size:17px;padding:14px;border:2px solid var(--line);
+  border-radius:12px;background:#fff;color:var(--ink);min-height:52px;
+}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand)}
+label.fld{display:block;margin:12px 0 0;font-weight:600;font-size:15px}
+label.fld span.hint{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;max-height:44vh;overflow:auto}
+.names button{
+  font-family:inherit;font-size:16px;padding:14px 8px;min-height:54px;border-radius:12px;
+  border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:600;cursor:pointer;
+}
+.names button.on{border-color:var(--brand);background:var(--brand-l);color:var(--brand-d)}
+.code-in{letter-spacing:.5em;text-align:center;font-size:24px;font-weight:700;direction:ltr}
+.lesson{
+  display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--r);padding:14px;margin-bottom:10px;text-decoration:none;color:inherit;
+}
+.lesson .num{
+  flex:0 0 44px;height:44px;border-radius:12px;background:var(--brand-l);color:var(--brand-d);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px
+}
+.lesson .t{flex:1;min-width:0}
+.lesson .t b{display:block;font-size:16.5px}
+.badge{font-size:12.5px;padding:3px 9px;border-radius:999px;background:#eef3f1;color:var(--muted);white-space:nowrap}
+.badge.ok{background:#e3f4ea;color:var(--ok)}
+.badge.bad{background:#fdecea;color:var(--bad)}
+.explain{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;white-space:pre-wrap;line-height:1.9}
+.video-box{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.video-box iframe,.video-box video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:6px}
+.bar{height:8px;background:#e4ece9;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar > i{display:block;height:100%;background:var(--brand);transition:width .25s}
+.prompt{font-size:20px;font-weight:700;line-height:1.7;margin:6px 0 16px}
+.choices{display:grid;gap:10px}
+.choices button{
+  font-family:inherit;font-size:18px;text-align:right;padding:16px;min-height:58px;border-radius:14px;
+  border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600;
+}
+.choices button.on{border-color:var(--brand);background:var(--brand-l)}
+.choices button.right{border-color:var(--ok);background:#e3f4ea;color:#125c34}
+.choices button.wrong{border-color:var(--bad);background:#fdecea;color:#8e2a1e}
+.score-ring{
+  width:118px;height:118px;border-radius:50%;margin:6px auto 14px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:var(--brand-l);color:var(--brand-d);
+  border:6px solid var(--brand);
+}
+.score-ring b{font-size:30px;line-height:1}
+.score-ring span{font-size:12.5px}
+.item-res{border-top:1px solid var(--line);padding:10px 0}
+.item-res:first-child{border-top:0}
+.rule-card{border:2px solid var(--accent);border-radius:var(--r);padding:14px;margin:14px 0;background:#fffdf8}
+.rule-card h3{color:#8a4d0a}
+.rule-txt{white-space:pre-wrap;line-height:1.9}
+audio{width:100%;margin:10px 0 0}
+.practice-q{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.tabs{display:flex;gap:6px;overflow:auto;margin-bottom:14px}
+.tabs button{
+  flex:0 0 auto;font-family:inherit;font-size:15px;font-weight:700;padding:11px 14px;border-radius:999px;
+  border:2px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;min-height:46px
+}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+table.res{width:100%;border-collapse:collapse;font-size:14.5px}
+table.res th,table.res td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+table.res th{color:var(--muted);font-weight:600;font-size:13px}
+.code-chip{font-family:ui-monospace,monospace;font-size:16px;font-weight:700;background:#f0f4f2;padding:3px 8px;border-radius:8px;direction:ltr;display:inline-block}
+.watermark{
+  position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:11.5px;color:#8ea49c;
+  background:rgba(244,248,246,.94);border-top:1px solid var(--line);padding:8px 10px;z-index:15;
+}
+.watermark b{color:#6b837b;font-weight:700}
+.credit{margin-top:18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.8}
+.msg{padding:11px 13px;border-radius:12px;font-size:15px;margin:10px 0}
+.msg.err{background:#fdecea;color:#8e2a1e}
+.msg.ok{background:#e3f4ea;color:#125c34}
+.msg.info{background:var(--brand-l);color:var(--brand-d)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none !important}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <div>
+      <h1 id="ttl">منصة الدروس</h1>
+      <div class="sub" id="sub">Mr. Islam Mahmoud · 01080536134</div>
+    </div>
+    <button class="btn small ghost hidden" id="logout" style="color:#fff;border-color:rgba(255,255,255,.6);background:transparent">خروج</button>
+  </div>
+</header>
+<div class="wrap" id="app"></div>
+<div class="watermark">Mr. Islam Mahmoud &nbsp;·&nbsp; <b>01080536134</b></div>
+<script>
+/* ====== إعدادات ====== */
+var SUPABASE_URL = "__SUPABASE_URL__";
+var SUPABASE_ANON = "__SUPABASE_ANON__";
+
+var S = { student:null, code:null, adminPass:null, lesson:null, quiz:null };
+
+/* ====== أدوات ====== */
+function el(id){ return document.getElementById(id); }
+function h(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function app(html){ el('app').innerHTML = html; window.scrollTo(0,0); }
+function busy(btn, on, label){
+  if(!btn) return;
+  if(on){ btn.dataset.old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>'; }
+  else { btn.disabled = false; if(btn.dataset.old) btn.innerHTML = btn.dataset.old; }
+}
+async function rpc(fn, args){
+  var r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+    method:'POST',
+    headers:{ 'Content-Type':'application/json', 'apikey':SUPABASE_ANON, 'Authorization':'Bearer '+SUPABASE_ANON },
+    body: JSON.stringify(args || {})
+  });
+  var txt = await r.text();
+  if(!r.ok){ throw new Error('خطأ في الاتصال: ' + txt.slice(0,160)); }
+  try { return JSON.parse(txt); } catch(e){ return txt; }
+}
+function saveSession(){
+  try{
+    localStorage.setItem('im_student', JSON.stringify({student:S.student, code:S.code}));
+  }catch(e){}
+}
+function loadSession(){
+  try{
+    var raw = localStorage.getItem('im_student');
+    if(raw){ var o = JSON.parse(raw); if(o && o.student && o.code){ S.student = o.student; S.code = o.code; } }
+  }catch(e){}
+}
+function clearSession(){
+  S.student=null; S.code=null;
+  try{ localStorage.removeItem('im_student'); }catch(e){}
+}
+function credit(){
+  return '<div class="credit">إعداد الأستاذ إسلام محمود حسين الغرباوي</div>';
+}
+function setTitle(t, sub){
+  el('ttl').textContent = t || 'منصة الدروس';
+  el('sub').textContent = sub || 'Mr. Islam Mahmoud · 01080536134';
+  el('logout').classList.toggle('hidden', !S.student);
+}
+
+/* ====== التوجيه ====== */
+window.addEventListener('hashchange', route);
+function go(hash){ if(location.hash === hash){ route(); } else { location.hash = hash; } }
+
+function route(){
+  var hash = location.hash.replace(/^#/,'') || '/';
+  if(hash.indexOf('/admin') === 0){ renderAdmin(); return; }
+  if(!S.student){ renderLogin(); return; }
+  var m;
+  if((m = hash.match(/^\/quiz\/(.+)$/))){ renderQuiz(m[1]); return; }
+  if((m = hash.match(/^\/lesson\/(.+)$/))){ renderLesson(m[1]); return; }
+  renderLessons();
+}
+
+/* ====== شاشة الدخول ====== */
+async function renderLogin(){
+  setTitle('منصة الدروس', 'Mr. Islam Mahmoud · 01080536134');
+  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  var students = [];
+  try { students = await rpc('app_students_public'); }
+  catch(e){
+    app('<div class="card"><div class="msg err">تعذر تحميل قائمة الطلاب. تأكد من الإنترنت وحاول تحديث الصفحة.</div></div>');
+    return;
+  }
+  if(!students || !students.length){
+    app('<div class="card"><h2>منصة الدروس</h2><p class="muted">لا يوجد طلاب مسجلون بعد. اطلب من الأستاذ إضافتك.</p></div>' + credit());
+    return;
+  }
+  var btns = students.map(function(s){
+    return '<button data-id="'+h(s.id)+'" data-name="'+h(s.name)+'">'+h(s.name)+'</button>';
+  }).join('');
+  app(
+    '<div class="card">' +
+      '<h2>اختر اسمك</h2>' +
+      '<p class="muted">اضغط على اسمك، ثم اكتب الكود الذي أعطاه لك الأستاذ.</p>' +
+      '<div class="names" id="names">'+btns+'</div>' +
+      '<label class="fld">الكود<span class="hint">4 أرقام من الأستاذ</span></label>' +
+      '<input id="code" class="code-in" type="text" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">' +
+      '<div id="err"></div>' +
+      '<button class="btn" id="go">دخول</button>' +
+    '</div>' +
+    '<p class="muted" style="text-align:center">دخول الأستاذ: <a href="#/admin">اضغط هنا</a></p>' +
+    credit()
+  );
+  var chosen = null;
+  el('names').addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if(!b) return;
+    chosen = { id:b.dataset.id, name:b.dataset.name };
+    Array.prototype.forEach.call(el('names').children, function(c){ c.classList.remove('on'); });
+    b.classList.add('on');
+    el('code').focus();
+  });
+  el('go').addEventListener('click', async function(){
+    var code = (el('code').value || '').trim();
+    el('err').innerHTML = '';
+    if(!chosen){ el('err').innerHTML = '<div class="msg err">اختر اسمك الأول.</div>'; return; }
+    if(!code){ el('err').innerHTML = '<div class="msg err">اكتب الكود.</div>'; return; }
+    busy(el('go'), true);
+    try{
+      var res = await rpc('app_login', { p_name: chosen.name, p_code: code });
+      if(res && res.ok){
+        S.student = res.student; S.code = code; saveSession();
+        go('#/lessons');
+      } else {
+        el('err').innerHTML = '<div class="msg err">الكود غير صحيح. راجع الأستاذ.</div>';
+        busy(el('go'), false);
+      }
+    }catch(e){
+      el('err').innerHTML = '<div class="msg err">'+h(e.message)+'</div>';
+      busy(el('go'), false);
+    }
+  });
+  el('code').addEventListener('keydown', function(e){ if(e.key === 'Enter') el('go').click(); });
+}
+
+/* ====== قائمة الدروس ====== */
+async function renderLessons(){
+  setTitle('الدروس', 'أهلاً ' + (S.student ? S.student.name : ''));
+  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  var data;
+  try { data = await rpc('app_lesson_list', { p_student_id:S.student.id, p_code:S.code }); }
+  catch(e){ app('<div class="card"><div class="msg err">'+h(e.message)+'</div></div>'); return; }
+  if(data && data.ok === false){ clearSession(); go('#/'); return; }
+  var lessons = (data && data.lessons) || [];
+  if(!lessons.length){
+    app('<div class="card"><h2>لا توجد دروس بعد</h2><p class="muted">انتظر حتى يضيف الأستاذ الدرس الأول.</p></div>' + credit());
+    return;
+  }
+  var html = '<h2 style="margin:0 4px 12px">الدروس</h2>';
+  lessons.forEach(function(l, i){
+    var badge = '';
+    if(l.best_total){
+      badge = '<span class="badge ' + (l.best_score === l.best_total ? 'ok' : 'bad') + '">' +
+        l.best_score + '/' + l.best_total + '</span>';
+    } else {
+      badge = '<span class="badge">لم يبدأ</span>';
+    }
+    html += '<a class="lesson" href="#/lesson/'+h(l.id)+'">' +
+      '<div class="num">'+(i+1)+'</div>' +
+      '<div class="t"><b>'+h(l.title)+'</b><span class="muted">'+ (l.items_count||0) +' أسئلة</span></div>' +
+      badge + '</a>';
+  });
+  app(html + credit());
+}
+
+/* ====== صفحة الدرس ====== */
+function videoEmbed(url){
+  if(!url) return '';
+  var yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+  if(yt){ return '<div class="video-box"><iframe src="https://www.youtube.com/embed/'+yt[1]+'" allowfullscreen loading="lazy"></iframe></div>'; }
+  if(/\.(mp4|webm|m4v)(\?|$)/i.test(url)){ return '<div class="video-box"><video controls preload="metadata" src="'+h(url)+'"></video></div>'; }
+  return '<p><a class="btn ghost" href="'+h(url)+'" target="_blank" rel="noopener">تشغيل الفيديو</a></p>';
+}
+
+async function renderLesson(id){
+  setTitle('الدرس', 'أهلاً ' + S.student.name);
+  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  var d;
+  try { d = await rpc('app_lesson_get', { p_student_id:S.student.id, p_code:S.code, p_lesson_id:id }); }
+  catch(e){ app('<div class="card"><div class="msg err">'+h(e.message)+'</div></div>'); return; }
+  if(!d || d.ok === false){ app('<div class="card"><div class="msg err">تعذر فتح الدرس.</div><a class="btn ghost" href="#/lessons">رجوع</a></div>'); return; }
+  var l = d.lesson, items = d.items || [];
+  var body = '<a class="btn ghost" href="#/lessons" style="margin:0 0 12px">‹ كل الدروس</a>';
+  body += '<div class="card"><h2>'+h(l.title)+'</h2>';
+  if(l.explain_type === 'video'){ body += videoEmbed(l.video_url); }
+  if(l.explain_text){ body += '<div class="explain">'+h(l.explain_text)+'</div>'; }
+  body += '</div>';
+  if(items.length){
+    body += '<div class="card"><h3>اختبار الدرس</h3><p class="muted">'+items.length+' أسئلة. الاختبار بيتصحح لوحده، ولو غلطت في قاعدة هنشرحهالك ونديك تدريب عليها.</p>' +
+      '<button class="btn" id="start">ابدأ الاختبار</button></div>';
+  } else {
+    body += '<div class="card"><p class="muted">الاختبار هيتضاف قريبًا.</p></div>';
+  }
+  app(body + credit());
+  if(items.length) el('start').addEventListener('click', function(){ go('#/quiz/'+id); });
+}
+
+/* ====== الاختبار ====== */
+async function renderQuiz(id){
+  setTitle('الاختبار', S.student.name);
+  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  var d;
+  try { d = await rpc('app_lesson_get', { p_student_id:S.student.id, p_code:S.code, p_lesson_id:id }); }
+  catch(e){ app('<div class="card"><div class="msg err">'+h(e.message)+'</div></div>'); return; }
+  if(!d || d.ok === false || !d.items || !d.items.length){
+    app('<div class="card"><div class="msg err">الاختبار غير متاح.</div><a class="btn ghost" href="#/lessons">رجوع</a></div>'); return;
+  }
+  var items = d.items, answers = {}, idx = 0, submitting = false;
+
+  function draw(){
+    var it = items[idx];
+    var pct = Math.round((idx) / items.length * 100);
+    var ch = it.choices.map(function(c){
+      var on = answers[it.id] === c.k ? ' on' : '';
+      return '<button class="'+on.trim()+'" data-k="'+h(c.k)+'">'+h(c.t)+'</button>';
+    }).join('');
+    app(
+      '<div class="qhead"><span>سؤال '+(idx+1)+' من '+items.length+'</span><span>'+h(d.lesson.title)+'</span></div>' +
+      '<div class="bar"><i style="width:'+pct+'%"></i></div>' +
+      '<div class="card">' +
+        '<div class="prompt">'+h(it.prompt)+'</div>' +
+        '<div class="choices" id="ch">'+ch+'</div>' +
+      '</div>' +
+      '<button class="btn" id="next">' + (idx === items.length-1 ? 'تسليم الاختبار' : 'التالي') + '</button>' +
+      (idx > 0 ? '<button class="btn ghost" id="back">السؤال السابق</button>' : '')
+    );
+    el('ch').addEventListener('click', function(ev){
+      var b = ev.target.closest('button'); if(!b) return;
+      answers[it.id] = b.dataset.k;
+      Array.prototype.forEach.call(el('ch').children, function(c){ c.classList.remove('on'); });
+      b.classList.add('on');
+    });
+    el('next').addEventListener('click', function(){
+      if(!answers[it.id]){ return; }
+      if(idx < items.length-1){ idx++; draw(); }
+      else { submit(); }
+    });
+    if(idx > 0) el('back').addEventListener('click', function(){ idx--; draw(); });
+  }
+
+  async function submit(){
+    if(submitting) return;
+    submitting = true;
+    app('<div class="card"><p class="muted"><span class="spin" style="border-top-color:#0f6b5c"></span> جاري تصحيح الاختبار…</p></div>');
+    var payload = items.map(function(it){ return { item_id: it.id, chosen: answers[it.id] || null }; });
+    try{
+      var r = await rpc('app_quiz_submit', { p_student_id:S.student.id, p_code:S.code, p_lesson_id:id, p_answers:payload });
+      if(!r || r.ok === false){ throw new Error('تعذر التصحيح'); }
+      renderResult(r, d.lesson);
+    }catch(e){
+      submitting = false;
+      app('<div class="card"><div class="msg err">'+h(e.message)+'</div><button class="btn" id="again">حاول التسليم مرة أخرى</button></div>');
+      el('again').addEventListener('click', submit);
+    }
+  }
+  draw();
+}
+
+/* ====== نتيجة الاختبار + تدريب القواعد ====== */
+function renderResult(r, lesson){
+  setTitle('النتيجة', lesson.title);
+  var pct = r.total ? Math.round(r.score / r.total * 100) : 0;
+  var html = '<div class="card" style="text-align:center">' +
+    '<div class="score-ring"><b>'+r.score+'/'+r.total+'</b><span>'+pct+'%</span></div>' +
+    '<h2 style="margin-bottom:4px">'+ (pct >= 80 ? 'ممتاز!' : pct >= 50 ? 'كويس، كمّل' : 'محتاج مراجعة') +'</h2>' +
+    '<p class="muted">'+ (r.total - r.score === 0 ? 'كل الإجابات صح.' : 'عندك ' + (r.total - r.score) + ' إجابة غلط.') +'</p>' +
+    '</div>';
+  var wrong = (r.items || []).filter(function(i){ return !i.correct; });
+  if(wrong.length){
+    html += '<div class="card"><h3>الإجابات الغلط</h3>';
+    wrong.forEach(function(i){
+      html += '<div class="item-res">' +
+        '<div style="font-weight:600;margin-bottom:4px">'+h(i.prompt)+'</div>' +
+        '<div class="muted">إجابتك: <span style="color:#c0392b">'+h(i.chosen_text || '—')+'</span></div>' +
+        '<div class="muted">الصح: <span style="color:#1f8a4c;font-weight:700">'+h(i.correct_text)+'</span></div>' +
+        '</div>';
+    });
+    html += '</div>';
+  }
+  var missed = r.missed_rules || [];
+  if(missed.length){
+    html += '<div class="card"><h3>هنشرحلك القاعدة اللي غلطت فيها</h3>' +
+      '<p class="muted">دي القواعد اللي محتاجة تركيز، وكل قاعدة معاها شرح قصير وتدريب.</p></div>';
+    missed.forEach(function(m, i){
+      html += ruleCard(m, i);
+    });
+  } else {
+    html += '<div class="card"><p class="muted">مفيش قواعد محتاجة تدريب في الدرس ده.</p></div>';
+  }
+  html += '<a class="btn" href="#/lessons">رجوع للدروس</a>';
+  app(html + credit());
+  bindPractice(r.missed_rules || []);
+}
+
+function ruleCard(m, i){
+  var pr = (m.practice || []).map(function(p, j){
+    var ch = p.choices.map(function(c){
+      return '<button type="button" data-k="'+h(c.k)+'">'+h(c.t)+'</button>';
+    }).join('');
+    return '<div class="practice-q" data-item="'+h(p.id)+'">' +
+      '<div style="font-weight:600;margin-bottom:8px">'+(j+1)+'. '+h(p.prompt)+'</div>' +
+      '<div class="choices" data-role="ch">'+ch+'</div>' +
+      '</div>';
+  }).join('');
+  return '<div class="rule-card" data-rule="'+h(m.rule_id)+'">' +
+    '<h3>'+h(m.title_ar)+'</h3>' +
+    '<div class="rule-txt">'+h(m.explanation_ar)+'</div>' +
+    (m.audio_url ? '<audio controls preload="none" src="'+h(m.audio_url)+'"></audio>' : '') +
+    (pr ? '<div class="practice-wrap" data-rule="'+h(m.rule_id)+'">' +
+        '<p class="muted" style="margin-top:12px">جرّب كام سؤال على نفس القاعدة:</p>' + pr +
+        '<div class="msg ok hidden" data-role="res"></div>' +
+        '<button class="btn alt" data-role="submit" data-rule="'+h(m.rule_id)+'">صحّح التدريب</button>' +
+      '</div>' : '') +
+    '</div>';
+}
+
+function bindPractice(missed){
+  missed.forEach(function(m){
+    var wrap = document.querySelector('.practice-wrap[data-rule="'+m.rule_id+'"]');
+    if(!wrap) return;
+    var answers = {};
+    wrap.addEventListener('click', function(ev){
+      var b = ev.target.closest('.choices button');
+      if(b){
+        var q = b.closest('.practice-q');
+        answers[q.dataset.item] = b.dataset.k;
+        Array.prototype.forEach.call(q.querySelectorAll('.choices button'), function(c){ c.classList.remove('on'); });
+        b.classList.add('on');
+        return;
+      }
+      var sb = ev.target.closest('[data-role=submit]');
+      if(!sb) return;
+      var ids = Array.prototype.map.call(wrap.querySelectorAll('.practice-q'), function(q){ return q.dataset.item; });
+      var missing = ids.filter(function(id){ return !answers[id]; });
+      if(missing.length){ alert('جاوب على كل أسئلة التدريب الأول.'); return; }
+      var payload = ids.map(function(id){ return { item_id:id, chosen:answers[id] }; });
+      busy(sb, true);
+      rpc('app_practice_submit', { p_student_id:S.student.id, p_code:S.code, p_rule_id:m.rule_id, p_answers:payload })
+        .then(function(r){
+          busy(sb, false);
+          var resEl = wrap.querySelector('[data-role=res]');
+          if(!r || r.ok === false) throw new Error('تعذر التصحيح');
+          (r.items || []).forEach(function(it){
+            var q = wrap.querySelector('.practice-q[data-item="'+it.item_id+'"]');
+            if(!q) return;
+            Array.prototype.forEach.call(q.querySelectorAll('.choices button'), function(c){
+              if(c.dataset.k === it.correct_key) c.classList.add('right');
+              else if(c.dataset.k === answers[it.item_id]) c.classList.add('wrong');
+              c.disabled = true;
+            });
+          });
+          resEl.classList.remove('hidden');
+          resEl.textContent = 'نتيجة التدريب: ' + r.score + ' من ' + r.total + (r.score === r.total ? ' — تمام، القاعدة وضحت.' : ' — راجع الشرح فوق تاني.');
+          sb.disabled = true;
+        })
+        .catch(function(e){
+          busy(sb, false);
+          var resEl = wrap.querySelector('[data-role=res]');
+          resEl.classList.remove('hidden');
+          resEl.className = 'msg err';
+          resEl.textContent = e.message;
+        });
+    });
+  });
+}
+
+/* ====== لوحة الأستاذ ====== */
+function adminTabs(active){
+  var tabs = [['students','الطلاب'],['lessons','الدروس والأسئلة'],['results','النتائج'],['profile','مستوى الطلاب']];
+  return '<div class="tabs">' + tabs.map(function(t){
+    return '<button data-tab="'+t[0]+'" class="'+(active===t[0]?'on':'')+'">'+t[1]+'</button>';
+  }).join('') + '</div>';
+}
+function bindTabs(){
+  var box = document.querySelector('.tabs');
+  if(!box) return;
+  box.addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-tab]'); if(!b) return;
+    S.adminTab = b.dataset.tab;
+    renderAdmin();
+  });
+}
+
+async function renderAdmin(){
+  setTitle('لوحة الأستاذ', 'Mr. Islam Mahmoud · 01080536134');
+  if(!S.adminPass){
+    app('<div class="card"><h2>دخول الأستاذ</h2>' +
+      '<p class="muted">اكتب كلمة السر الخاصة بلوحة التحكم.</p>' +
+      '<input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password">' +
+      '<div id="aerr"></div>' +
+      '<button class="btn" id="login">دخول</button>' +
+      '<p class="muted" style="margin-top:14px"><a href="#/lessons">رجوع لصفحة الطالب</a></p></div>' + credit());
+    el('login').addEventListener('click', async function(){
+      var pw = el('pw').value;
+      if(!pw) return;
+      busy(el('login'), true);
+      try{
+        var r = await rpc('admin_login', { p_pass: pw });
+        if(r && r.ok){ S.adminPass = pw; renderAdmin(); }
+        else { el('aerr').innerHTML = '<div class="msg err">كلمة السر غلط.</div>'; busy(el('login'), false); }
+      }catch(e){ el('aerr').innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; busy(el('login'), false); }
+    });
+    el('pw').addEventListener('keydown', function(e){ if(e.key==='Enter') el('login').click(); });
+    return;
+  }
+  var tab = S.adminTab || 'students';
+  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  try{
+    if(tab === 'students') await adminStudents();
+    else if(tab === 'lessons') await adminLessons();
+    else if(tab === 'results') await adminResults();
+    else await adminProfile();
+  }catch(e){
+    app(adminTabs(tab) + '<div class="card"><div class="msg err">'+h(e.message)+'</div>' +
+      '<button class="btn ghost" id="relog">تسجيل الخروج من اللوحة</button></div>');
+    el('relog').addEventListener('click', function(){ S.adminPass = null; renderAdmin(); });
+    bindTabs();
+  }
+}
+
+async function adminStudents(){
+  var d = await rpc('admin_overview', { p_pass:S.adminPass });
+  if(!d || d.ok === false){ S.adminPass = null; renderAdmin(); return; }
+  var rows = (d.students || []).map(function(s){
+    return '<tr><td>'+h(s.name)+'<div class="muted" style="font-size:12px">'+(s.attempts_count||0)+' اختبار</div></td>' +
+      '<td><span class="code-chip">'+h(s.code)+'</span></td>' +
+      '<td style="white-space:nowrap"><button class="btn small ghost" data-copy="'+h(s.code)+'">نسخ</button> ' +
+      '<button class="btn small danger" data-del="'+h(s.id)+'" data-name="'+h(s.name)+'">حذف</button></td></tr>';
+  }).join('');
+  app(adminTabs('students') +
+    '<div class="card">' +
+      '<h2>إضافة طالب</h2>' +
+      '<p class="muted">اكتب اسم الطالب، واضغط «إضافة». هيتولّد له كود من 4 أرقام. ابعت للطالب: لينك المنصة + اسمه + الكود.</p>' +
+      '<input id="sname" type="text" placeholder="اسم الطالب" autocomplete="off">' +
+      '<div id="smsg"></div>' +
+      '<button class="btn" id="add">إضافة الطالب</button>' +
+    '</div>' +
+    '<div class="card">' +
+      '<h3>الطلاب ('+ (d.students||[]).length +')</h3>' +
+      (rows ? '<table class="res"><thead><tr><th>الاسم</th><th>الكود</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'
+            : '<p class="muted">لا يوجد طلاب بعد.</p>') +
+    '</div>' +
+    '<div class="card"><h3>ملخص</h3><p class="muted">' +
+      'طلاب: '+(d.stats?d.stats.students:0)+' · دروس: '+(d.stats?d.stats.lessons:0)+' · اختبارات مسلّمة: '+(d.stats?d.stats.attempts:0)+
+      '</p><p class="muted">لينك الطلاب: <span class="code-chip" style="direction:ltr">'+h(location.origin + location.pathname)+'</span></p></div>' +
+    credit());
+  bindTabs();
+  el('add').addEventListener('click', async function(){
+    var name = (el('sname').value||'').trim();
+    if(!name){ el('smsg').innerHTML = '<div class="msg err">اكتب اسم الطالب.</div>'; return; }
+    busy(el('add'), true);
+    try{
+      var r = await rpc('admin_add_student', { p_pass:S.adminPass, p_name:name });
+      if(!r || r.ok === false) throw new Error((r && r.error) || 'تعذر الإضافة');
+      S.flash = { name:r.student.name, code:r.student.code };
+      renderAdmin();
+    }catch(e){ el('smsg').innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; busy(el('add'), false); }
+  });
+  el('app').addEventListener('click', function(ev){
+    var c = ev.target.closest('[data-copy]');
+    if(c){ navigator.clipboard && navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'تم النسخ'; setTimeout(function(){ c.textContent='نسخ'; }, 1500); return; }
+    var dl = ev.target.closest('[data-del]');
+    if(dl){
+      if(!confirm('حذف الطالب «'+dl.dataset.name+'» وكل نتائجه؟')) return;
+      rpc('admin_del_student', { p_pass:S.adminPass, p_id:dl.dataset.del }).then(function(){ renderAdmin(); });
+    }
+  });
+  if(S.flash){
+    var f = S.flash; S.flash = null;
+    var box = document.createElement('div');
+    box.className = 'card';
+    box.style.borderColor = 'var(--ok)';
+    box.innerHTML = '<h3 style="color:var(--ok)">تم إضافة الطالب</h3>' +
+      '<p><b>'+h(f.name)+'</b></p>' +
+      '<p>الكود: <span class="code-chip" style="font-size:22px">'+h(f.code)+'</span></p>' +
+      '<p class="muted">ابعت له: لينك المنصة، اسمه زي ما هو مكتوب، والكود ده.</p>';
+    el('app').insertBefore(box, el('app').children[1] || null);
+    window.scrollTo(0,0);
+  }
+}
+
+async function adminLessons(){
+  var d = await rpc('admin_overview', { p_pass:S.adminPass });
+  if(!d || d.ok === false){ S.adminPass = null; renderAdmin(); return; }
+  var lessons = d.lessons || [], rules = d.rules || [];
+  var lessonOpts = lessons.map(function(l){ return '<option value="'+h(l.id)+'">'+h(l.title)+'</option>'; }).join('');
+  var ruleOpts = rules.map(function(r){ return '<option value="'+h(r.id)+'">'+h(r.title_ar)+'</option>'; }).join('');
+  var lrows = lessons.map(function(l){
+    return '<div style="border-top:1px solid var(--line);padding:10px 0">' +
+      '<div class="flex"><b style="flex:1">'+h(l.title)+'</b>' +
+      '<span class="badge">'+(l.items_count||0)+' سؤال</span>' +
+      '<button class="btn small danger" data-dlesson="'+h(l.id)+'" data-name="'+h(l.name||l.title)+'">حذف</button></div>' +
+      '<details style="margin-top:6px"><summary class="muted" style="cursor:pointer">عرض أسئلة الدرس</summary>' +
+      '<div data-items="'+h(l.id)+'" class="muted">…</div></details>' +
+      '</div>';
+  }).join('');
+  app(adminTabs('lessons') +
+    '<div class="card"><h2>إضافة درس</h2>' +
+      '<label class="fld">عنوان الدرس</label><input id="ltitle" type="text" placeholder="مثال: Present Simple">' +
+      '<label class="fld">نوع الشرح</label>' +
+      '<select id="ltype"><option value="text">شرح مكتوب</option><option value="video">فيديو (يوتيوب أو لينك mp4)</option></select>' +
+      '<label class="fld">الشرح المكتوب</label><textarea id="ltext" placeholder="اكتب شرح الدرس هنا…"></textarea>' +
+      '<label class="fld">لينك الفيديو <span class="hint">لو اخترت فيديو</span></label>' +
+      '<input id="lvideo" type="text" dir="ltr" placeholder="https://youtu.be/…">' +
+      '<div id="lmsg"></div><button class="btn" id="addlesson">إضافة الدرس</button></div>' +
+    '<div class="card"><h3>الدروس ('+lessons.length+')</h3>' + (lrows || '<p class="muted">لا يوجد دروس بعد.</p>') + '</div>' +
+    '<div class="card"><h2>إضافة سؤال</h2>' +
+      '<p class="muted">كل سؤال مربوط بقاعدة. لو الطالب غلط، التطبيق يشرحله القاعدة ويديله تدريب عليها.</p>' +
+      '<label class="fld">الدرس</label><select id="ilesson"><option value="">بنك القواعد (مش تابع لدرس)</option>'+lessonOpts+'</select>' +
+      '<label class="fld">القاعدة</label><select id="irule">'+ruleOpts+'</select>' +
+      '<label class="fld">نص السؤال</label><input id="iprompt" type="text" placeholder="مثال: I need some ___ about the course.">' +
+      '<label class="fld">الاختيارات <span class="hint">اكتب 2 على الأقل</span></label>' +
+      '<input id="ic1" type="text" placeholder="الاختيار 1" style="margin-bottom:8px">' +
+      '<input id="ic2" type="text" placeholder="الاختيار 2" style="margin-bottom:8px">' +
+      '<input id="ic3" type="text" placeholder="الاختيار 3 (اختياري)" style="margin-bottom:8px">' +
+      '<input id="ic4" type="text" placeholder="الاختيار 4 (اختياري)">' +
+      '<label class="fld">الإجابة الصح</label><select id="icorrect"><option value="1">الاختيار 1</option><option value="2">الاختيار 2</option><option value="3">الاختيار 3</option><option value="4">الاختيار 4</option></select>' +
+      '<div id="imsg"></div><button class="btn" id="additem">إضافة السؤال</button></div>' +
+    credit());
+  bindTabs();
+  el('addlesson').addEventListener('click', async function(){
+    var t = (el('ltitle').value||'').trim();
+    if(!t){ el('lmsg').innerHTML = '<div class="msg err">اكتب عنوان الدرس.</div>'; return; }
+    busy(el('addlesson'), true);
+    try{
+      var r = await rpc('admin_add_lesson', { p_pass:S.adminPass, p_title:t, p_explain_type:el('ltype').value,
+        p_explain_text:el('ltext').value||'', p_video_url:el('lvideo').value||'' });
+      if(!r || r.ok === false) throw new Error((r&&r.error)||'تعذر الإضافة');
+      renderAdmin();
+    }catch(e){ el('lmsg').innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; busy(el('addlesson'), false); }
+  });
+  el('additem').addEventListener('click', async function(){
+    var prompt = (el('iprompt').value||'').trim();
+    var texts = [el('ic1').value, el('ic2').value, el('ic3').value, el('ic4').value].map(function(v){ return (v||'').trim(); });
+    var choices = [];
+    texts.forEach(function(t, i){ if(t) choices.push({ k:String(i+1), t:t }); });
+    var ci = parseInt(el('icorrect').value, 10);
+    var correct = String(ci);
+    var okCorrect = choices.some(function(c){ return c.k === correct; });
+    if(!prompt){ el('imsg').innerHTML = '<div class="msg err">اكتب نص السؤال.</div>'; return; }
+    if(choices.length < 2){ el('imsg').innerHTML = '<div class="msg err">اكتب اختيارين على الأقل.</div>'; return; }
+    if(!okCorrect){ el('imsg').innerHTML = '<div class="msg err">اختار إجابة صح من الاختيارات المكتوبة.</div>'; return; }
+    if(!el('irule').value){ el('imsg').innerHTML = '<div class="msg err">أضف قاعدة الأول من تبويب «مستوى الطلاب».</div>'; return; }
+    busy(el('additem'), true);
+    try{
+      var r = await rpc('admin_add_item', { p_pass:S.adminPass, p_lesson_id:(el('ilesson').value || null),
+        p_rule_id:el('irule').value, p_prompt:prompt, p_choices:choices, p_correct:correct });
+      if(!r || r.ok === false) throw new Error((r&&r.error)||'تعذر الإضافة');
+      el('imsg').innerHTML = '<div class="msg ok">تمت إضافة السؤال.</div>';
+      busy(el('additem'), false);
+      setTimeout(function(){ renderAdmin(); }, 900);
+    }catch(e){ el('imsg').innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; busy(el('additem'), false); }
+  });
+  el('app').addEventListener('click', async function(ev){
+    var dl = ev.target.closest('[data-dlesson]');
+    if(dl){
+      if(!confirm('حذف الدرس «'+dl.dataset.name+'» وكل أسئلته؟')) return;
+      await rpc('admin_del_lesson', { p_pass:S.adminPass, p_id:dl.dataset.dlesson });
+      renderAdmin(); return;
+    }
+    var di = ev.target.closest('[data-ditem]');
+    if(di){
+      await rpc('admin_del_item', { p_pass:S.adminPass, p_id:di.dataset.ditem });
+      renderAdmin(); return;
+    }
+  });
+  el('app').addEventListener('toggle', async function(ev){
+    var dt = ev.target;
+    if(dt.tagName !== 'DETAILS' || !dt.open) return;
+    var box = dt.querySelector('[data-items]');
+    if(!box || box.dataset.loaded) return;
+    box.dataset.loaded = '1';
+    try{
+      var r = await rpc('admin_lesson_items', { p_pass:S.adminPass, p_lesson_id:box.dataset.items });
+      var items = (r && r.items) || [];
+      box.innerHTML = items.length ? items.map(function(it){
+        var ch = (it.choices||[]).map(function(c){
+          var mark = c.k === it.correct_key ? ' ✅' : '';
+          return '<span style="display:inline-block;margin-left:10px">'+h(c.t)+mark+'</span>';
+        }).join('');
+        return '<div style="padding:6px 0;border-top:1px dashed var(--line)">' +
+          '<div style="color:var(--ink)">'+h(it.prompt)+'</div>' +
+          '<div style="font-size:13px">'+ch+'</div>' +
+          '<div style="font-size:12px;color:#8a4d0a">قاعدة: '+h(it.rule_title||it.rule_id)+'</div>' +
+          '<button class="btn small danger" data-ditem="'+h(it.id)+'">حذف السؤال</button></div>';
+      }).join('') : '<p class="muted">لا أسئلة في الدرس ده.</p>';
+    }catch(e){ box.innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; }
+  }, true);
+}
+
+async function adminResults(){
+  var d = await rpc('admin_overview', { p_pass:S.adminPass });
+  if(!d || d.ok === false){ S.adminPass = null; renderAdmin(); return; }
+  var lessons = d.lessons || [], students = d.students || [];
+  var f = S.resFilter || (S.resFilter = { lesson:'', student:'' });
+  var lOpts = '<option value="">كل الدروس</option>' + lessons.map(function(l){
+    return '<option value="'+h(l.id)+'"'+(f.lesson===l.id?' selected':'')+'>'+h(l.title)+'</option>';
+  }).join('');
+  var sOpts = '<option value="">كل الطلاب</option>' + students.map(function(s){
+    return '<option value="'+h(s.id)+'"'+(f.student===s.id?' selected':'')+'>'+h(s.name)+'</option>';
+  }).join('');
+  var r = await rpc('admin_results', { p_pass:S.adminPass, p_lesson_id:(f.lesson||null), p_student_id:(f.student||null) });
+  var rows = (r && r.rows) || [];
+  var body = rows.length ? rows.map(function(x){
+    var pct = x.total ? Math.round(x.score / x.total * 100) : 0;
+    var cls = pct >= 80 ? 'ok' : pct >= 50 ? '' : 'bad';
+    return '<tr><td>'+h(x.student_name)+'</td><td>'+h(x.lesson_title)+'</td>' +
+      '<td><span class="badge '+cls+'">'+x.score+'/'+x.total+'</span></td>' +
+      '<td class="muted" style="font-size:12px">'+h((x.at||'').slice(0,16).replace('T',' '))+'</td>' +
+      '<td><button class="btn small ghost" data-attempt="'+h(x.attempt_id)+'">تفاصيل</button></td></tr>';
+  }).join('') : '';
+  app(adminTabs('results') +
+    '<div class="card"><h2>النتائج</h2>' +
+      '<label class="fld">الدرس</label><select id="fl">'+lOpts+'</select>' +
+      '<label class="fld">الطالب</label><select id="fs">'+sOpts+'</select>' +
+      '<div id="rmsg"></div>' +
+      (body ? '<table class="res" style="margin-top:12px"><thead><tr><th>الطالب</th><th>الدرس</th><th>النتيجة</th><th>التاريخ</th><th></th></tr></thead><tbody>'+body+'</tbody></table>'
+            : '<p class="muted" style="margin-top:12px">مفيش نتائج بالفلتر ده لسه.</p>') +
+    '</div>' +
+    '<div class="card hidden" id="detail"></div>' +
+    credit());
+  bindTabs();
+  function reload(){ S.resFilter = { lesson:el('fl').value, student:el('fs').value }; renderAdmin(); }
+  el('fl').addEventListener('change', reload);
+  el('fs').addEventListener('change', reload);
+  el('app').addEventListener('click', async function(ev){
+    var b = ev.target.closest('[data-attempt]'); if(!b) return;
+    var box = el('detail');
+    box.classList.remove('hidden');
+    box.innerHTML = '<p class="muted">جاري التحميل…</p>';
+    var a = await rpc('admin_attempt', { p_pass:S.adminPass, p_attempt_id:b.dataset.attempt });
+    var items = (a && a.items) || [];
+    box.innerHTML = '<h3>تفاصيل المحاولة</h3>' +
+      (a && a.attempt ? '<p class="muted">'+h(a.attempt.student_name)+' — '+h(a.attempt.lesson_title)+' — '+a.attempt.score+'/'+a.attempt.total+'</p>' : '') +
+      items.map(function(it){
+        return '<div class="item-res"><div style="font-weight:600">'+h(it.prompt)+'</div>' +
+          '<div class="muted">إجابته: '+h(it.chosen_text||'—')+'</div>' +
+          '<div class="muted">الصح: <b style="color:'+(it.correct?'#1f8a4c':'#c0392b')+'">'+h(it.correct_text)+'</b></div>' +
+          (it.rule_title ? '<div class="muted" style="font-size:12.5px">قاعدة: '+h(it.rule_title)+'</div>' : '') +
+          '</div>';
+      }).join('');
+    box.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+}
+
+async function adminProfile(){
+  var d = await rpc('admin_overview', { p_pass:S.adminPass });
+  if(!d || d.ok === false){ S.adminPass = null; renderAdmin(); return; }
+  var students = d.students || [];
+  if(!students.length){ app(adminTabs('profile') + '<div class="card"><p class="muted">أضف طلاب الأول.</p></div>' + credit()); bindTabs(); return; }
+  var sel = S.profStudent && students.some(function(s){ return s.id === S.profStudent; }) ? S.profStudent : students[0].id;
+  S.profStudent = sel;
+  var p = await rpc('admin_rule_profile', { p_pass:S.adminPass, p_student_id:sel });
+  var rows = (p && p.rows) || [];
+  var sOpts = students.map(function(s){ return '<option value="'+h(s.id)+'"'+(s.id===sel?' selected':'')+'>'+h(s.name)+'</option>'; }).join('');
+  var body = rows.length ? rows.map(function(r){
+    var total = (r.right||0) + (r.wrong||0);
+    var pct = total ? Math.round(r.right / total * 100) : 0;
+    var label = pct >= 80 ? '<span class="badge ok">ثابت</span>' : pct >= 50 ? '<span class="badge">متوسط</span>' : '<span class="badge bad">محتاج مراجعة</span>';
+    return '<tr><td>'+h(r.title_ar)+'<div class="muted" style="font-size:12px">صح '+r.right+' · غلط '+r.wrong+'</div></td>' +
+      '<td>'+label+'</td><td style="min-width:70px"><div class="bar" style="margin:0"><i style="width:'+pct+'%"></i></div></td></tr>';
+  }).join('') : '';
+  app(adminTabs('profile') +
+    '<div class="card"><h2>مستوى الطالب في القواعد</h2>' +
+      '<label class="fld">الطالب</label><select id="ps">'+sOpts+'</select>' +
+      (body ? '<table class="res" style="margin-top:12px"><thead><tr><th>القاعدة</th><th>الحالة</th><th>النسبة</th></tr></thead><tbody>'+body+'</tbody></table>'
+            : '<p class="muted" style="margin-top:12px">الطالب ده لسه مجاوبش أي سؤال.</p>') +
+    '</div>' +
+    '<div class="card"><h3>القواعد</h3>' +
+      '<p class="muted">القواعد اللي بتبني عليها الأسئلة والتدريب.</p>' +
+      '<details><summary class="muted" style="cursor:pointer">إضافة قاعدة جديدة</summary>' +
+        '<label class="fld">كود القاعدة (إنجليزي بدون مسافات)</label><input id="rid" type="text" dir="ltr" placeholder="e.g. uncountable_no_s">' +
+        '<label class="fld">اسم القاعدة بالعربي</label><input id="rtitle" type="text" placeholder="مثال: الأسماء غير المعدودة">' +
+        '<label class="fld">شرح القاعدة</label><textarea id="rexpl" placeholder="شرح قصير بالعربي…"></textarea>' +
+        '<label class="fld">لينك صوت الشرح <span class="hint">اختياري</span></label><input id="raudio" type="text" dir="ltr" placeholder="https://…">' +
+        '<div id="rmsg2"></div><button class="btn" id="addrule">إضافة القاعدة</button>' +
+      '</details>' +
+      '<div style="margin-top:10px">' + (d.rules||[]).map(function(r){
+        return '<div class="flex" style="border-top:1px solid var(--line);padding:8px 0"><span style="flex:1">'+h(r.title_ar)+'</span>' +
+          '<span class="code-chip" style="font-size:12px">'+h(r.id)+'</span></div>';
+      }).join('') + '</div>' +
+    '</div>' + credit());
+  bindTabs();
+  el('ps').addEventListener('change', function(){ S.profStudent = el('ps').value; renderAdmin(); });
+  el('addrule').addEventListener('click', async function(){
+    var id = (el('rid').value||'').trim().replace(/\s+/g,'_');
+    var t = (el('rtitle').value||'').trim();
+    if(!id || !t){ el('rmsg2').innerHTML = '<div class="msg err">اكتب كود القاعدة واسمها.</div>'; return; }
+    busy(el('addrule'), true);
+    try{
+      var r = await rpc('admin_add_rule', { p_pass:S.adminPass, p_id:id, p_title_ar:t, p_explanation_ar:el('rexpl').value||'', p_audio_url:el('raudio').value||'' });
+      if(!r || r.ok === false) throw new Error((r&&r.error)||'تعذر الإضافة');
+      renderAdmin();
+    }catch(e){ el('rmsg2').innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; busy(el('addrule'), false); }
+  });
+}
+
+/* ====== بدء ====== */
+el('logout').addEventListener('click', function(){ clearSession(); go('#/'); });
+loadSession();
+route();
+</script>
+</body>
+</html>
