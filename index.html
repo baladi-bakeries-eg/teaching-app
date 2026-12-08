@@ -257,8 +257,14 @@ async function renderLogin(){
       if(res && res.ok){
         S.student = res.student; S.code = code; saveSession();
         go('#/lessons');
+      } else if(res && res.locked){
+        el('err').innerHTML = '<div class="msg err">تم قفل الاسم ده مؤقتًا بعد 5 محاولات كود غلط. استنى ' +
+          (res.retry_after || 60) + ' ثانية وجرّب تاني، أو كلّم الأستاذ.</div>';
+        busy(el('go'), false);
       } else {
-        el('err').innerHTML = '<div class="msg err">الكود غير صحيح. راجع الأستاذ.</div>';
+        var left = (res && res.attempts_left != null) ? res.attempts_left : null;
+        el('err').innerHTML = '<div class="msg err">الكود غير صحيح. راجع الأستاذ.' +
+          (left !== null ? ' (فاضل ' + left + ' محاولات قبل القفل المؤقت)' : '') + '</div>';
         busy(el('go'), false);
       }
     }catch(e){
