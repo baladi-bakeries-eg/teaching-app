@@ -130,7 +130,7 @@ p{margin:0 0 9px}
 .pad button.w3{grid-column:span 3}
 .pad button.w2{grid-column:span 2}
 
-.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin-top:9px;
+.opt{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:58px;margin-top:9px;
   border:2px solid #cfc3a8;border-radius:9px;background:var(--sheet);font-family:inherit;
   font-size:19px;font-weight:700;color:var(--ink);padding:11px 13px;cursor:pointer;text-align:left}
 .opt .tick{width:24px;height:24px;flex:0 0 24px;border:2px solid #b9ad91;border-radius:50%;
@@ -238,11 +238,11 @@ var S = { student:null, code:null, adminPass:null, adminTab:'students', quiz:nul
 /* ====== أدوات ====== */
 function el(id){ return document.getElementById(id); }
 function h(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function ar(s){ return String(s==null?'':s).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+function ar(s){ return String(s==null?'':s); }
 function rich(s){
   s = String(s==null?'':s);
   var out = '', i = 0, m;
-  var re = /([A-Za-z][A-Za-z0-9'’.\-]*(?:(?:[ \t]*[,;:\/]\s*|\s+)[A-Za-z][A-Za-z0-9'’.\-]*)*[.,;:]?)/g;
+  var re = /([A-Za-z][A-Za-z0-9'’.\-]*(?:(?:[ \t]*[,;:\/]\s*|\s+)[A-Za-z][A-Za-z0-9'’.\-]*)*[.,]?)/g;
   while((m = re.exec(s))){
     out += h(s.slice(i, m.index)) + '<span class="en">' + h(m[1]) + '</span>';
     i = m.index + m[1].length;
