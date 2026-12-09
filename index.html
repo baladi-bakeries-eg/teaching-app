@@ -3,163 +3,264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f6b5c">
+<meta name="theme-color" content="#fdf8ec">
+<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="منصة الدروس">
-<title>منصة الدروس — Mr. Islam Mahmoud</title>
+<meta name="apple-mobile-web-app-title" content="كشكول مستر إسلام">
+<title>كشكول مستر إسلام — Mr. Islam Mahmoud</title>
 <style>
+@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url('fonts/Cairo-400.woff2') format('woff2')}
+@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url('fonts/Cairo-700.woff2') format('woff2')}
+@font-face{font-family:'Ruqaa';font-weight:400;font-display:swap;src:url('fonts/Ruqaa-400.woff2') format('woff2')}
+@font-face{font-family:'Ruqaa';font-weight:400;font-display:swap;src:url('fonts/Ruqaa-400-lat.woff2') format('woff2');unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:'Ruqaa';font-weight:700;font-display:swap;src:url('fonts/Ruqaa-700.woff2') format('woff2')}
+@font-face{font-family:'Ruqaa';font-weight:700;font-display:swap;src:url('fonts/Ruqaa-700-lat.woff2') format('woff2');unicode-range:U+0000-024F,U+2000-206F}
+
 :root{
-  --brand:#0f6b5c; --brand-d:#0b5448; --brand-l:#e6f2ef;
-  --accent:#e08a2e; --ok:#1f8a4c; --bad:#c0392b;
-  --ink:#16241f; --muted:#5d6f68; --line:#d8e3df; --bg:#f4f8f6;
-  --r:16px;
+  --paper:#fdf8ec; --rule:#e6dcc4; --ink:#2a2a33; --pencil:#8a7f68;
+  --margin:#e8a7a7; --green:#1c7a45; --red:#b3261e; --label:#33507e;
+  --sheet:#fffdf6; --shadow:#f0e6cc; --marker:#fff3b0; --hard:#1d2b3d;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
-  background:var(--bg); color:var(--ink); font-size:17px; line-height:1.6;
-  padding-bottom:64px; min-height:100vh;
+  font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(180deg,transparent 0 33px,var(--rule) 33px 34px);
+  color:var(--ink); font-size:16px; line-height:1.7;
+  min-height:100vh; padding-bottom:62px;
 }
-a{color:var(--brand)}
-header.top{
-  background:linear-gradient(160deg,var(--brand) 0%,var(--brand-d) 100%);
-  color:#fff; padding:14px 16px; position:sticky; top:0; z-index:20;
-  box-shadow:0 2px 10px rgba(0,0,0,.12);
+body::after{
+  content:"";position:fixed;top:0;bottom:0;right:23px;width:1.5px;
+  background:var(--margin);opacity:.55;pointer-events:none;z-index:0;
 }
-header.top h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
-header.top .sub{font-size:12.5px;opacity:.85;margin-top:2px}
-header.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.wrap{max-width:680px;margin:0 auto;padding:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(16,40,33,.05)}
-h2{font-size:19px;margin:0 0 10px}
-h3{font-size:16.5px;margin:0 0 8px}
-p{margin:0 0 10px}
-.muted{color:var(--muted);font-size:14px}
-.btn{
-  display:block;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;
-  font-family:inherit;font-size:17px;font-weight:700;padding:15px 16px;min-height:54px;
-  cursor:pointer;transition:filter .15s; margin-top:10px;
-}
-.btn:active{filter:brightness(.92)}
-.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
-.btn.alt{background:var(--accent)}
-.btn.small{width:auto;display:inline-block;min-height:42px;padding:9px 14px;font-size:15px;margin:0}
-.btn.danger{background:#fff;color:var(--bad);border:2px solid #f0c9c4}
-.btn:disabled{opacity:.5}
-input[type=text],input[type=password],input[type=number],textarea,select{
-  width:100%;font-family:inherit;font-size:17px;padding:14px;border:2px solid var(--line);
-  border-radius:12px;background:#fff;color:var(--ink);min-height:52px;
-}
-textarea{min-height:110px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand)}
-label.fld{display:block;margin:12px 0 0;font-weight:600;font-size:15px}
-label.fld span.hint{display:block;font-weight:400;font-size:13px;color:var(--muted)}
-.names{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;max-height:44vh;overflow:auto}
-.names button{
-  font-family:inherit;font-size:16px;padding:14px 8px;min-height:54px;border-radius:12px;
-  border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:600;cursor:pointer;
-}
-.names button.on{border-color:var(--brand);background:var(--brand-l);color:var(--brand-d)}
-.code-in{letter-spacing:.5em;text-align:center;font-size:24px;font-weight:700;direction:ltr}
-.lesson{
-  display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
-  border-radius:var(--r);padding:14px;margin-bottom:10px;text-decoration:none;color:inherit;
-}
-.lesson .num{
-  flex:0 0 44px;height:44px;border-radius:12px;background:var(--brand-l);color:var(--brand-d);
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px
-}
+.holes{position:fixed;top:0;bottom:0;right:5px;width:10px;display:flex;flex-direction:column;
+  justify-content:space-evenly;align-items:center;pointer-events:none;z-index:0;opacity:.55}
+.holes i{width:9px;height:9px;border-radius:50%;background:#efe7d3;box-shadow:inset 1px 1px 2px rgba(0,0,0,.18)}
+.wm{position:fixed;left:0;right:0;top:44%;text-align:center;transform:rotate(-7deg);
+  pointer-events:none;z-index:0;opacity:.55}
+.wm b{display:block;font-family:'Ruqaa',serif;font-weight:400;font-size:26px;color:#e7dcc0;line-height:1.2}
+.wm i{display:block;font-style:normal;font-weight:700;font-size:14px;color:#ece3c9;letter-spacing:.06em}
+
+header.bar{position:sticky;top:0;z-index:30;background:var(--paper);padding:8px 30px 7px 16px;
+  border-bottom:2px solid var(--ink)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-family:'Ruqaa',serif;font-weight:700;font-size:21px;line-height:1.35;color:var(--ink)}
+.brand span{color:#2a5db0}
+.tel{font-size:10.5px;color:var(--pencil);direction:ltr;text-align:right;margin-top:-3px;letter-spacing:.01em}
+.chip{background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:3px 9px;
+  font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.chip:empty{display:none}
+
+main{position:relative;z-index:1;padding:14px 30px 10px 16px;max-width:520px;margin:0 auto}
+footer.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;text-align:center;
+  font-size:10.5px;color:#a2957c;background:rgba(253,248,236,.96);
+  border-top:1px solid var(--rule);padding:6px 8px;line-height:1.5}
+
+h1{font-family:'Ruqaa',serif;font-size:20px;line-height:1.7;margin:0 0 2px;font-weight:700}
+h2{font-family:'Ruqaa',serif;font-size:18px;margin:0 0 8px;font-weight:700}
+h3{font-size:15px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 9px}
+.muted{color:var(--pencil);font-size:13px;line-height:1.7}
+.ask{font-size:13px;color:#5b6a7d;margin:2px 0 6px}
+.en{direction:ltr;unicode-bidi:isolate}
+
+.sheet{background:var(--sheet);border:1.5px solid var(--ink);border-radius:7px;
+  padding:18px 16px;margin:12px 0;box-shadow:5px 5px 0 var(--shadow);position:relative}
+.sheet.flat{box-shadow:none}
+.sheet.center{text-align:center}
+.sent{font-size:23px;line-height:2;direction:ltr;text-align:left;font-weight:700;color:var(--ink)}
+.sent.sm{font-size:18px;line-height:1.9}
+.blank{display:inline;padding:0 12px;color:#cfc4a8;font-weight:800;text-decoration:underline dashed #bfae8c;text-decoration-thickness:2.5px;text-underline-offset:7px}
+.blank.filled{background:var(--marker);color:var(--ink);padding:0 7px;text-decoration:underline solid var(--ink);text-decoration-thickness:2.5px}
+.blank.good{background:#eaf7ee;color:var(--green);padding:0 7px;text-decoration:underline solid #4b9b6a;text-decoration-thickness:1.5px}
+.strike{position:relative;color:var(--red);display:inline-block;padding:0 3px;white-space:nowrap}
+.strike::before,.strike::after{content:"";position:absolute;left:0;right:0;top:50%;
+  height:2px;background:#d93025;border-radius:2px}
+.strike::before{transform:rotate(-1.2deg)}
+.strike::after{transform:rotate(1.2deg)}
+.fix{display:flex;align-items:center;justify-content:center;gap:8px;background:#eaf7ee;
+  border:1.5px dashed #4b9b6a;border-radius:8px;padding:8px 12px;margin-top:14px}
+.fix b{font-size:20px;color:var(--green);direction:ltr;font-weight:700}
+.fix span{font-size:11.5px;color:var(--green);font-weight:700}
+.voice{background:var(--sheet);border:1.5px solid var(--ink);border-radius:7px;padding:13px 15px;
+  margin:12px 0;box-shadow:5px 5px 0 var(--shadow)}
+.voice .who{font-size:11px;color:var(--pencil);font-weight:700;margin-bottom:2px}
+.voice p{font-family:'Ruqaa',serif;font-size:16.5px;line-height:2;margin:0;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start}
+.rulechip{display:inline-block;margin-top:9px;background:#eef2fb;border:1px solid #b9c8e6;
+  color:var(--label);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700}
+.stamp{display:block;margin:14px 0 0;border:2px solid var(--red);color:var(--red);border-radius:8px;
+  padding:8px 12px;font-size:12.5px;font-weight:700;text-align:center;transform:rotate(-1deg);
+  background:rgba(255,255,255,.55);line-height:1.7}
+
+.cta{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:54px;
+  margin-top:12px;border:2.5px solid var(--hard);border-radius:7px;background:var(--marker);
+  color:var(--hard);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;
+  box-shadow:4px 4px 0 var(--hard);transform:rotate(-.3deg);text-decoration:none;padding:10px 12px}
+.cta:active{transform:translate(2px,2px) rotate(-.3deg);box-shadow:2px 2px 0 var(--hard)}
+.cta.dark{background:var(--hard);color:#fff}
+.cta.plain{background:#fff;box-shadow:4px 4px 0 var(--shadow)}
+.cta[disabled]{opacity:.55}
+.link{display:inline-block;background:none;border:0;font-family:inherit;font-size:13px;
+  color:#5b6a7d;text-decoration:underline;text-underline-offset:3px;padding:12px 4px;cursor:pointer}
+.row2{display:flex;gap:10px;align-items:center;margin-top:12px}
+.row2 .cta{margin-top:0}
+
+.roster{margin:4px 0 10px}
+.name{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;background:none;
+  border:0;border-bottom:1px solid rgba(120,160,205,.4);font-family:inherit;font-size:16.5px;
+  font-weight:700;color:var(--ink);padding:8px 2px;cursor:pointer;text-align:right}
+.name .tick{width:22px;height:22px;flex:0 0 22px;border:2px solid #8fa2b8;border-radius:50% 46% 52% 48%;
+  display:grid;place-items:center;color:var(--green);font-size:13px;font-weight:900;line-height:1}
+.name.on .tick{border-color:var(--green);background:#e8f5ec}
+.name.on{color:var(--hard)}
+.codeblk{margin-top:12px}
+.codeblk .lbl{font-size:12.5px;color:#5b6a7d;margin-bottom:6px}
+.boxes{display:flex;gap:8px;direction:ltr;justify-content:flex-start}
+.boxes i{width:46px;height:52px;border:2.5px solid var(--ink);border-radius:5px 9px 6px 8px/8px 6px 9px 5px;
+  background:var(--sheet);display:grid;place-items:center;font-style:normal;font-size:23px;
+  font-weight:700;color:var(--ink)}
+.boxes i.e{border-style:dashed;border-color:#c2cbd6;color:#cfd6de;font-size:15px}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:11px;direction:ltr}
+.pad button{height:47px;border:2px solid var(--ink);border-radius:6px 9px 7px 10px/9px 6px 10px 7px;
+  background:var(--sheet);font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);
+  cursor:pointer;padding:0}
+.pad button:active{background:var(--marker)}
+.pad button.fn{font-size:13.5px;color:#6b7a8c}
+.pad button.w3{grid-column:span 3}
+.pad button.w2{grid-column:span 2}
+
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin-top:9px;
+  border:2px solid #cfc3a8;border-radius:9px;background:var(--sheet);font-family:inherit;
+  font-size:19px;font-weight:700;color:var(--ink);padding:11px 13px;cursor:pointer;text-align:left}
+.opt .tick{width:24px;height:24px;flex:0 0 24px;border:2px solid #b9ad91;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;color:var(--hard);line-height:1}
+.opt .w{direction:ltr;unicode-bidi:isolate}
+.opt.on{border-color:var(--ink);background:var(--marker);box-shadow:3px 3px 0 var(--shadow)}
+.opt.on .tick{border-color:var(--ink);background:#fff}
+.opt[disabled]{cursor:default}
+
+.popt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:74px;
+  border:2px solid #cfc3a8;border-radius:9px;background:var(--sheet);font-family:inherit;
+  font-size:16px;font-weight:700;color:var(--ink);padding:7px 12px;cursor:pointer;direction:ltr}
+.popt.on{border-color:var(--ink);background:var(--marker)}
+.popt.good{border-color:#4b9b6a;background:#eaf7ee;color:var(--green)}
+.popt.bad{border-color:#d93025;background:#fdeceb;color:var(--red);text-decoration:line-through}
+.prow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.psheet{border-top:1px dashed #d9cdb1;padding-top:12px;margin-top:12px}
+.psheet:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.psheet .sent{font-size:19px;line-height:1.95}
+.qm{font-weight:700;font-size:15px;line-height:1.2}
+.qm.ok{color:var(--green)}
+.qm.no{color:var(--red)}
+.pnum{font-size:11.5px;color:var(--pencil);font-weight:700;margin-bottom:4px}
+
+.prog{height:6px;background:#efe7d3;border-radius:99px;overflow:hidden;margin:2px 0 10px}
+.prog i{display:block;height:100%;background:var(--ink);opacity:.55;border-radius:99px;transition:width .25s}
+
+.lesson{display:flex;align-items:center;gap:11px;width:100%;background:var(--sheet);
+  border:1.5px solid var(--ink);border-radius:7px;padding:13px 14px;margin-bottom:11px;
+  text-decoration:none;color:inherit;box-shadow:4px 4px 0 var(--shadow)}
+.lesson .num{flex:0 0 38px;height:38px;border:2px solid var(--ink);border-radius:50% 46% 52% 48%;
+  display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
 .lesson .t{flex:1;min-width:0}
-.lesson .t b{display:block;font-size:16.5px}
-.badge{font-size:12.5px;padding:3px 9px;border-radius:999px;background:#eef3f1;color:var(--muted);white-space:nowrap}
-.badge.ok{background:#e3f4ea;color:var(--ok)}
-.badge.bad{background:#fdecea;color:var(--bad)}
-.explain{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;white-space:pre-wrap;line-height:1.9}
-.video-box{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.lesson .t b{display:block;font-size:15.5px;line-height:1.5}
+.lesson .t small{color:var(--pencil);font-size:11.5px}
+.mark{font-size:12.5px;font-weight:700;white-space:nowrap;border-bottom:2px solid var(--ink);padding-bottom:1px}
+.mark.ok{color:var(--green);border-color:#4b9b6a}
+.mark.no{color:var(--pencil);border-color:#d9cdb1;font-weight:400}
+
+.explain{white-space:pre-wrap;font-size:15.5px;line-height:2;margin:0;unicode-bidi:plaintext;text-align:start}
+.video-box{position:relative;padding-top:56.25%;background:#000;border-radius:8px;overflow:hidden;margin:0 0 12px}
 .video-box iframe,.video-box video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:6px}
-.bar{height:8px;background:#e4ece9;border-radius:99px;overflow:hidden;margin-bottom:16px}
-.bar > i{display:block;height:100%;background:var(--brand);transition:width .25s}
-.prompt{font-size:20px;font-weight:700;line-height:1.7;margin:6px 0 16px}
-.choices{display:grid;gap:10px}
-.choices button{
-  font-family:inherit;font-size:18px;text-align:right;padding:16px;min-height:58px;border-radius:14px;
-  border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600;
-}
-.choices button.on{border-color:var(--brand);background:var(--brand-l)}
-.choices button.right{border-color:var(--ok);background:#e3f4ea;color:#125c34}
-.choices button.wrong{border-color:var(--bad);background:#fdecea;color:#8e2a1e}
-.score-ring{
-  width:118px;height:118px;border-radius:50%;margin:6px auto 14px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;background:var(--brand-l);color:var(--brand-d);
-  border:6px solid var(--brand);
-}
-.score-ring b{font-size:30px;line-height:1}
-.score-ring span{font-size:12.5px}
-.item-res{border-top:1px solid var(--line);padding:10px 0}
-.item-res:first-child{border-top:0}
-.rule-card{border:2px solid var(--accent);border-radius:var(--r);padding:14px;margin:14px 0;background:#fffdf8}
-.rule-card h3{color:#8a4d0a}
-.rule-txt{white-space:pre-wrap;line-height:1.9}
-audio{width:100%;margin:10px 0 0}
-.practice-q{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
-.tabs{display:flex;gap:6px;overflow:auto;margin-bottom:14px}
-.tabs button{
-  flex:0 0 auto;font-family:inherit;font-size:15px;font-weight:700;padding:11px 14px;border-radius:999px;
-  border:2px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;min-height:46px
-}
-.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
-table.res{width:100%;border-collapse:collapse;font-size:14.5px}
-table.res th,table.res td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
-table.res th{color:var(--muted);font-weight:600;font-size:13px}
-.code-chip{font-family:ui-monospace,monospace;font-size:16px;font-weight:700;background:#f0f4f2;padding:3px 8px;border-radius:8px;direction:ltr;display:inline-block}
-.watermark{
-  position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:11.5px;color:#8ea49c;
-  background:rgba(244,248,246,.94);border-top:1px solid var(--line);padding:8px 10px;z-index:15;
-}
-.watermark b{color:#6b837b;font-weight:700}
-.credit{margin-top:18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.8}
-.msg{padding:11px 13px;border-radius:12px;font-size:15px;margin:10px 0}
-.msg.err{background:#fdecea;color:#8e2a1e}
-.msg.ok{background:#e3f4ea;color:#125c34}
-.msg.info{background:var(--brand-l);color:var(--brand-d)}
-.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+audio{width:100%;margin:8px 0 0}
+
+input[type=text],input[type=password],input[type=number],textarea,select{
+  width:100%;font-family:inherit;font-size:16px;padding:12px;border:1.5px solid var(--ink);
+  border-radius:8px;background:var(--sheet);color:var(--ink);min-height:50px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(42,42,51,.12)}
+label.fld{display:block;margin:11px 0 0;font-weight:700;font-size:13px}
+label.fld span.hint{display:block;font-weight:400;font-size:11.5px;color:var(--pencil)}
+.code-in{letter-spacing:.4em;text-align:center;font-size:20px;font-weight:700;direction:ltr}
+
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 12px;border-bottom:2px solid var(--ink);padding-bottom:0}
+.tabs button{flex:0 0 auto;font-family:inherit;font-size:13px;font-weight:700;padding:9px 11px;
+  border:1.5px solid #d9cdb1;border-bottom:0;border-radius:8px 8px 0 0;background:#f6efdd;
+  color:#6b6250;cursor:pointer;min-height:42px;margin-bottom:-2px}
+.tabs button.on{background:var(--sheet);color:var(--ink);border-color:var(--ink)}
+.reg{width:100%;border-collapse:collapse;font-size:13.5px}
+.reg th,.reg td{padding:9px 5px;border-bottom:1px solid #e3d9c1;text-align:right;vertical-align:top}
+.reg th{font-size:11px;color:#6b6250;font-weight:700;border-bottom:2px solid var(--ink)}
+.reg .nm{font-weight:700}
+.code-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:700;
+  background:#f6efdd;border:1px solid #d9cdb1;padding:2px 7px;border-radius:6px;direction:ltr;display:inline-block}
+.mini{font-size:11.5px;color:var(--pencil);line-height:1.6}
+.sbtn{font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 10px;min-height:40px;
+  border:1.5px solid var(--ink);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}
+.sbtn.danger{color:var(--red);border-color:#e0b3ad}
+.msg{padding:9px 12px;border-radius:8px;font-size:13.5px;margin:9px 0;line-height:1.7}
+.msg.err{background:#fdeceb;color:#8e2a1e;border:1px solid #e9b6b0}
+.msg.ok{background:#eaf7ee;color:#125c34;border:1px solid #b7dcc4}
+.msg.info{background:#eef2fb;color:var(--label);border:1px solid #b9c8e6}
+.loading{color:var(--pencil);font-size:14px;padding:18px 4px;text-align:center}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(42,42,51,.25);
+  border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
-.hidden{display:none !important}
+.hidden{display:none!important}
 .flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .spacer{flex:1}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+hr{border:0;border-top:1px solid #e3d9c1;margin:12px 0}
+details summary{cursor:pointer;font-size:13px;color:#5b6a7d;padding:6px 0}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="row">
-    <div>
-      <h1 id="ttl">منصة الدروس</h1>
-      <div class="sub" id="sub">Mr. Islam Mahmoud · 01080536134</div>
-    </div>
-    <button class="btn small ghost hidden" id="logout" style="color:#fff;border-color:rgba(255,255,255,.6);background:transparent">خروج</button>
+<div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wm" aria-hidden="true"><b>Mr. Islam Mahmoud</b><i>01080536134</i></div>
+<header class="bar">
+  <div class="hrow">
+    <div class="brand">كشكول <span>مستر إسلام</span></div>
+    <div class="chip" id="chip"></div>
   </div>
+  <div class="tel">Mr. Islam Mahmoud &middot; 01080536134</div>
 </header>
-<div class="wrap" id="app"></div>
-<div class="watermark">Mr. Islam Mahmoud &nbsp;·&nbsp; <b>01080536134</b></div>
+<main id="app"></main>
+<footer class="foot">إعداد الأستاذ إسلام محمود حسين الغرباوي</footer>
 <script>
 /* ====== إعدادات ====== */
 var SUPABASE_URL = "https://axokcnqxvtbnztitvdcb.supabase.co";
 var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF4b2tjbnF4dnRibnp0aXR2ZGNiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MjcxMTgsImV4cCI6MjExMjMwMzExOH0.vB5xSEMqYyHfZJ03YIUu9eobOL3Xitua8hyPYn6mKXQ";
+var ROUND_MAX = 12;
 
-var S = { student:null, code:null, adminPass:null, lesson:null, quiz:null };
+var S = { student:null, code:null, adminPass:null, adminTab:'students', quiz:null, flow:null,
+          profStudent:null, resFilter:null, flash:null };
 
 /* ====== أدوات ====== */
 function el(id){ return document.getElementById(id); }
 function h(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function ar(s){ return String(s==null?'':s).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+function rich(s){
+  s = String(s==null?'':s);
+  var out = '', i = 0, m;
+  var re = /([A-Za-z][A-Za-z0-9'’.\-]*(?:(?:[ \t]*[,;:\/]\s*|\s+)[A-Za-z][A-Za-z0-9'’.\-]*)*[.,;:]?)/g;
+  while((m = re.exec(s))){
+    out += h(s.slice(i, m.index)) + '<span class="en">' + h(m[1]) + '</span>';
+    i = m.index + m[1].length;
+  }
+  return out + h(s.slice(i));
+}
 function app(html){ el('app').innerHTML = html; window.scrollTo(0,0); }
+function chip(t){ el('chip').innerHTML = t || ''; }
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
 function busy(btn, on, label){
   if(!btn) return;
   if(on){ btn.dataset.old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>'; }
   else { btn.disabled = false; if(btn.dataset.old) btn.innerHTML = btn.dataset.old; }
 }
+function esc4(n){ return ar(n); }
 async function rpc(fn, args){
   var r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
     method:'POST',
@@ -171,9 +272,7 @@ async function rpc(fn, args){
   try { return JSON.parse(txt); } catch(e){ return txt; }
 }
 function saveSession(){
-  try{
-    localStorage.setItem('im_student', JSON.stringify({student:S.student, code:S.code}));
-  }catch(e){}
+  try{ localStorage.setItem('im_student', JSON.stringify({student:S.student, code:S.code})); }catch(e){}
 }
 function loadSession(){
   try{
@@ -182,22 +281,33 @@ function loadSession(){
   }catch(e){}
 }
 function clearSession(){
-  S.student=null; S.code=null;
+  S.student = null; S.code = null;
   try{ localStorage.removeItem('im_student'); }catch(e){}
 }
-function credit(){
-  return '<div class="credit">إعداد الأستاذ إسلام محمود حسين الغرباوي</div>';
+function sentHTML(prompt, word, mode){
+  var p = String(prompt||''), m = p.match(/_{2,}/);
+  if(!m) return null;
+  var i = p.indexOf(m[0]);
+  var before = p.slice(0, i), after = p.slice(i + m[0].length), w;
+  if(!word) w = '<span class="blank">···</span>';
+  else if(mode === 'strike') w = '<span class="strike">' + h(word) + '</span>';
+  else if(mode === 'good') w = '<span class="blank good">' + h(word) + '</span>';
+  else w = '<span class="blank filled">' + h(word) + '</span>';
+  return '<div class="sent" dir="ltr">' + h(before) + w + h(after) + '</div>';
 }
-function setTitle(t, sub){
-  el('ttl').textContent = t || 'منصة الدروس';
-  el('sub').textContent = sub || 'Mr. Islam Mahmoud · 01080536134';
-  el('logout').classList.toggle('hidden', !S.student);
+function sentFallback(prompt, chosen, correct, mode){
+  var html = '<div class="sent sm" dir="ltr">' + h(prompt) + '</div>';
+  if(chosen){
+    html += '<div class="muted" style="margin-top:8px">إجابتك: ' +
+      (mode === 'strike' ? '<span class="strike">' + h(chosen) + '</span>' : '<span class="en">' + h(chosen) + '</span>') +
+      ' &middot; الصح: <b class="en" style="color:#1c7a45">' + h(correct) + '</b></div>';
+  }
+  return html;
 }
 
 /* ====== التوجيه ====== */
 window.addEventListener('hashchange', route);
 function go(hash){ if(location.hash === hash){ route(); } else { location.hash = hash; } }
-
 function route(){
   var hash = location.hash.replace(/^#/,'') || '/';
   if(hash.indexOf('/admin') === 0){ renderAdmin(); return; }
@@ -210,99 +320,120 @@ function route(){
 
 /* ====== شاشة الدخول ====== */
 async function renderLogin(){
-  setTitle('منصة الدروس', 'Mr. Islam Mahmoud · 01080536134');
-  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  chip('');
+  app('<div class="loading">جاري فتح الكشكول…</div>');
   var students = [];
   try { students = await rpc('app_students_public'); }
   catch(e){
-    app('<div class="card"><div class="msg err">تعذر تحميل قائمة الطلاب. تأكد من الإنترنت وحاول تحديث الصفحة.</div></div>');
+    app('<div class="sheet"><div class="msg err">تعذر فتح الكشكول. اتأكد من النت وجرّب تحديث الصفحة.</div></div>');
     return;
   }
   if(!students || !students.length){
-    app('<div class="card"><h2>منصة الدروس</h2><p class="muted">لا يوجد طلاب مسجلون بعد. اطلب من الأستاذ إضافتك.</p></div>' + credit());
+    app('<div class="sheet center"><h2>مفيش طلاب لسه</h2><p class="muted">اطلب من الأستاذ يضيفك الأول.</p></div>');
     return;
   }
-  var btns = students.map(function(s){
-    return '<button data-id="'+h(s.id)+'" data-name="'+h(s.name)+'">'+h(s.name)+'</button>';
+  var roster = students.map(function(s){
+    return '<button class="name" data-id="'+h(s.id)+'" data-name="'+h(s.name)+'">' +
+      '<span class="tick"></span><span>'+h(s.name)+'</span></button>';
   }).join('');
   app(
-    '<div class="card">' +
-      '<h2>اختر اسمك</h2>' +
-      '<p class="muted">اضغط على اسمك، ثم اكتب الكود الذي أعطاه لك الأستاذ.</p>' +
-      '<div class="names" id="names">'+btns+'</div>' +
-      '<label class="fld">الكود<span class="hint">4 أرقام من الأستاذ</span></label>' +
-      '<input id="code" class="code-in" type="text" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">' +
-      '<div id="err"></div>' +
-      '<button class="btn" id="go">دخول</button>' +
+    '<div class="ask">دوس على اسمك، وبعدين دوس الكود بتاعك.</div>' +
+    '<div class="roster" id="roster">'+roster+'</div>' +
+    '<div class="codeblk"><div class="lbl">الكود</div>' +
+      '<div class="boxes" id="boxes"></div>' +
+      '<div class="pad" id="pad">' +
+        '<button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button>' +
+        '<button data-d="4">4</button><button data-d="5">5</button>' +
+        '<button data-d="6">6</button><button data-d="7">7</button><button data-d="8">8</button>' +
+        '<button data-d="9">9</button><button data-d="0">0</button>' +
+        '<button class="fn w3" data-fn="clear">امسح</button>' +
+        '<button class="fn w2" data-fn="del">⌫</button>' +
+      '</div>' +
     '</div>' +
-    '<p class="muted" style="text-align:center">دخول الأستاذ: <a href="#/admin">اضغط هنا</a></p>' +
-    credit()
+    '<div id="err"></div>' +
+    '<button class="cta" id="go">افتح الكشكول</button>' +
+    '<div style="text-align:center"><a class="link" href="#/admin">دخول الأستاذ</a></div>'
   );
-  var chosen = null;
-  el('names').addEventListener('click', function(ev){
-    var b = ev.target.closest('button'); if(!b) return;
-    chosen = { id:b.dataset.id, name:b.dataset.name };
-    Array.prototype.forEach.call(el('names').children, function(c){ c.classList.remove('on'); });
+  var picked = null, code = '';
+  function drawBoxes(){
+    var out = '';
+    for(var i=0;i<4;i++){
+      var d = code.charAt(i);
+      out += '<i class="'+(d?'':'e')+'">'+(d || '·')+'</i>';
+    }
+    el('boxes').innerHTML = out;
+  }
+  drawBoxes();
+  el('roster').addEventListener('click', function(ev){
+    var b = ev.target.closest('button.name'); if(!b) return;
+    picked = { id:b.dataset.id, name:b.dataset.name };
+    Array.prototype.forEach.call(el('roster').children, function(c){
+      c.classList.remove('on');
+      c.querySelector('.tick').textContent = '';
+    });
     b.classList.add('on');
-    el('code').focus();
+    b.querySelector('.tick').textContent = '✓';
+    el('err').innerHTML = '';
+  });
+  el('pad').addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if(!b) return;
+    if(b.dataset.d){ if(code.length < 4) code += b.dataset.d; }
+    else if(b.dataset.fn === 'clear'){ code = ''; }
+    else if(b.dataset.fn === 'del'){ code = code.slice(0, -1); }
+    el('err').innerHTML = '';
+    drawBoxes();
   });
   el('go').addEventListener('click', async function(){
-    var code = (el('code').value || '').trim();
     el('err').innerHTML = '';
-    if(!chosen){ el('err').innerHTML = '<div class="msg err">اختر اسمك الأول.</div>'; return; }
-    if(!code){ el('err').innerHTML = '<div class="msg err">اكتب الكود.</div>'; return; }
+    if(!picked){ el('err').innerHTML = '<div class="msg err">دوس على اسمك الأول.</div>'; return; }
+    if(code.length < 4){ el('err').innerHTML = '<div class="msg err">اكتب الـ ٤ أرقام بتوع الكود.</div>'; return; }
     busy(el('go'), true);
     try{
-      var res = await rpc('app_login', { p_name: chosen.name, p_code: code });
+      var res = await rpc('app_login', { p_name: picked.name, p_code: code });
       if(res && res.ok){
         S.student = res.student; S.code = code; saveSession();
         go('#/lessons');
       } else if(res && res.locked){
-        el('err').innerHTML = '<div class="msg err">تم قفل الاسم ده مؤقتًا بعد 5 محاولات كود غلط. استنى ' +
-          (res.retry_after || 60) + ' ثانية وجرّب تاني، أو كلّم الأستاذ.</div>';
+        el('err').innerHTML = '<div class="msg err">الاسم ده مقفول مؤقتًا بعد كذا كود غلط. استنى ' +
+          ar(res.retry_after || 60) + ' ثانية وجرّب تاني، أو كلّم الأستاذ.</div>';
         busy(el('go'), false);
       } else {
-        var left = (res && res.attempts_left != null) ? res.attempts_left : null;
-        el('err').innerHTML = '<div class="msg err">الكود غير صحيح. راجع الأستاذ.' +
-          (left !== null ? ' (فاضل ' + left + ' محاولات قبل القفل المؤقت)' : '') + '</div>';
-        busy(el('go'), false);
+        el('err').innerHTML = '<div class="msg err">الكود مش صح. راجع الكود مع الأستاذ وجرّب تاني.</div>';
+        code = ''; drawBoxes(); busy(el('go'), false);
       }
     }catch(e){
       el('err').innerHTML = '<div class="msg err">'+h(e.message)+'</div>';
       busy(el('go'), false);
     }
   });
-  el('code').addEventListener('keydown', function(e){ if(e.key === 'Enter') el('go').click(); });
 }
 
 /* ====== قائمة الدروس ====== */
 async function renderLessons(){
-  setTitle('الدروس', 'أهلاً ' + (S.student ? S.student.name : ''));
-  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  chip('');
+  app('<div class="loading">جاري فتح الدروس…</div>');
   var data;
   try { data = await rpc('app_lesson_list', { p_student_id:S.student.id, p_code:S.code }); }
-  catch(e){ app('<div class="card"><div class="msg err">'+h(e.message)+'</div></div>'); return; }
+  catch(e){ app('<div class="sheet"><div class="msg err">'+h(e.message)+'</div></div>'); return; }
   if(data && data.ok === false){ clearSession(); go('#/'); return; }
   var lessons = (data && data.lessons) || [];
+  var head = '<h1>الدروس</h1><div class="muted">أهلاً ' + h(S.student.name) + '</div>';
   if(!lessons.length){
-    app('<div class="card"><h2>لا توجد دروس بعد</h2><p class="muted">انتظر حتى يضيف الأستاذ الدرس الأول.</p></div>' + credit());
+    app(head + '<div class="sheet"><p class="muted">مفيش دروس لسه. استنى الأستاذ يضيف الدرس الأول.</p></div>');
     return;
   }
-  var html = '<h2 style="margin:0 4px 12px">الدروس</h2>';
-  lessons.forEach(function(l, i){
-    var badge = '';
-    if(l.best_total){
-      badge = '<span class="badge ' + (l.best_score === l.best_total ? 'ok' : 'bad') + '">' +
-        l.best_score + '/' + l.best_total + '</span>';
-    } else {
-      badge = '<span class="badge">لم يبدأ</span>';
-    }
-    html += '<a class="lesson" href="#/lesson/'+h(l.id)+'">' +
-      '<div class="num">'+(i+1)+'</div>' +
-      '<div class="t"><b>'+h(l.title)+'</b><span class="muted">'+ (l.items_count||0) +' أسئلة</span></div>' +
-      badge + '</a>';
-  });
-  app(html + credit());
+  var rows = lessons.map(function(l, i){
+    var mark = l.best_total
+      ? '<span class="mark ' + (l.best_score === l.best_total ? 'ok' : '') + '">' + ar(l.best_score) + ' من ' + ar(l.best_total) + '</span>'
+      : '<span class="mark no">مابدأتش</span>';
+    return '<a class="lesson" href="#/lesson/'+h(l.id)+'">' +
+      '<span class="num">'+ar(i+1)+'</span>' +
+      '<span class="t"><b>'+h(l.title)+'</b><small>'+ar(l.items_count||0)+' أسئلة</small></span>' +
+      mark + '</a>';
+  }).join('');
+  app(head + '<div style="margin-top:12px">' + rows + '</div>' +
+    '<div style="text-align:center;margin-top:6px"><button class="link" id="out">خروج من الكشكول</button></div>');
+  el('out').addEventListener('click', function(){ clearSession(); go('#/'); });
 }
 
 /* ====== صفحة الدرس ====== */
@@ -311,202 +442,281 @@ function videoEmbed(url){
   var yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
   if(yt){ return '<div class="video-box"><iframe src="https://www.youtube.com/embed/'+yt[1]+'" allowfullscreen loading="lazy"></iframe></div>'; }
   if(/\.(mp4|webm|m4v)(\?|$)/i.test(url)){ return '<div class="video-box"><video controls preload="metadata" src="'+h(url)+'"></video></div>'; }
-  return '<p><a class="btn ghost" href="'+h(url)+'" target="_blank" rel="noopener">تشغيل الفيديو</a></p>';
+  return '<p><a class="cta plain" href="'+h(url)+'" target="_blank" rel="noopener">تشغيل الفيديو</a></p>';
 }
 
 async function renderLesson(id){
-  setTitle('الدرس', 'أهلاً ' + S.student.name);
-  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  chip('');
+  app('<div class="loading">جاري فتح الدرس…</div>');
   var d;
   try { d = await rpc('app_lesson_get', { p_student_id:S.student.id, p_code:S.code, p_lesson_id:id }); }
-  catch(e){ app('<div class="card"><div class="msg err">'+h(e.message)+'</div></div>'); return; }
-  if(!d || d.ok === false){ app('<div class="card"><div class="msg err">تعذر فتح الدرس.</div><a class="btn ghost" href="#/lessons">رجوع</a></div>'); return; }
-  var l = d.lesson, items = d.items || [];
-  var body = '<a class="btn ghost" href="#/lessons" style="margin:0 0 12px">‹ كل الدروس</a>';
-  body += '<div class="card"><h2>'+h(l.title)+'</h2>';
-  if(l.explain_type === 'video'){ body += videoEmbed(l.video_url); }
-  if(l.explain_text){ body += '<div class="explain">'+h(l.explain_text)+'</div>'; }
-  body += '</div>';
-  if(items.length){
-    body += '<div class="card"><h3>اختبار الدرس</h3><p class="muted">'+items.length+' أسئلة. الاختبار بيتصحح لوحده، ولو غلطت في قاعدة هنشرحهالك ونديك تدريب عليها.</p>' +
-      '<button class="btn" id="start">ابدأ الاختبار</button></div>';
-  } else {
-    body += '<div class="card"><p class="muted">الاختبار هيتضاف قريبًا.</p></div>';
+  catch(e){ app('<div class="sheet"><div class="msg err">'+h(e.message)+'</div></div>'); return; }
+  if(!d || d.ok === false){
+    app('<div class="sheet"><div class="msg err">تعذر فتح الدرس.</div><a class="cta plain" href="#/lessons">رجوع للدروس</a></div>');
+    return;
   }
-  app(body + credit());
+  var l = d.lesson, items = d.items || [];
+  var n = Math.min(items.length, ROUND_MAX);
+  var body = '<a class="link" href="#/lessons">‹ كل الدروس</a>' +
+    '<h1>'+h(l.title)+'</h1>' +
+    '<div class="muted">'+ar(n)+' أسئلة</div>';
+  if(l.explain_type === 'video'){ body += '<div class="sheet">' + videoEmbed(l.video_url) + '</div>'; }
+  if(l.explain_text){
+    body += '<div class="sheet"><div class="who muted" style="margin-bottom:6px">شرح الدرس</div>' +
+      '<div class="explain">'+h(l.explain_text)+'</div></div>';
+  }
+  if(items.length){
+    body += '<div class="sheet"><p class="muted" style="margin-bottom:0">الاختبار بيتصحح لوحده. لو غلطت في قاعدة، هنشرحهالك على طول وتتدرب عليها قبل ما نكمّل.</p>' +
+      '<button class="cta" id="start">افتح الاختبار</button></div>';
+  } else {
+    body += '<div class="sheet"><p class="muted" style="margin-bottom:0">الاختبار هيتضاف قريب.</p></div>';
+  }
+  app(body);
   if(items.length) el('start').addEventListener('click', function(){ go('#/quiz/'+id); });
 }
 
 /* ====== الاختبار ====== */
 async function renderQuiz(id){
-  setTitle('الاختبار', S.student.name);
-  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  chip('');
+  app('<div class="loading">جاري تحضير الأسئلة…</div>');
   var d;
   try { d = await rpc('app_lesson_get', { p_student_id:S.student.id, p_code:S.code, p_lesson_id:id }); }
-  catch(e){ app('<div class="card"><div class="msg err">'+h(e.message)+'</div></div>'); return; }
+  catch(e){ app('<div class="sheet"><div class="msg err">'+h(e.message)+'</div></div>'); return; }
   if(!d || d.ok === false || !d.items || !d.items.length){
-    app('<div class="card"><div class="msg err">الاختبار غير متاح.</div><a class="btn ghost" href="#/lessons">رجوع</a></div>'); return;
+    app('<div class="sheet"><div class="msg err">الاختبار مش متاح.</div><a class="cta plain" href="#/lessons">رجوع للدروس</a></div>');
+    return;
   }
-  var items = d.items, answers = {}, idx = 0, submitting = false;
-
-  function draw(){
-    var it = items[idx];
-    var pct = Math.round((idx) / items.length * 100);
-    var ch = it.choices.map(function(c){
-      var on = answers[it.id] === c.k ? ' on' : '';
-      return '<button class="'+on.trim()+'" data-k="'+h(c.k)+'">'+h(c.t)+'</button>';
-    }).join('');
-    app(
-      '<div class="qhead"><span>سؤال '+(idx+1)+' من '+items.length+'</span><span>'+h(d.lesson.title)+'</span></div>' +
-      '<div class="bar"><i style="width:'+pct+'%"></i></div>' +
-      '<div class="card">' +
-        '<div class="prompt">'+h(it.prompt)+'</div>' +
-        '<div class="choices" id="ch">'+ch+'</div>' +
-      '</div>' +
-      '<button class="btn" id="next">' + (idx === items.length-1 ? 'تسليم الاختبار' : 'التالي') + '</button>' +
-      (idx > 0 ? '<button class="btn ghost" id="back">السؤال السابق</button>' : '')
-    );
-    el('ch').addEventListener('click', function(ev){
-      var b = ev.target.closest('button'); if(!b) return;
-      answers[it.id] = b.dataset.k;
-      Array.prototype.forEach.call(el('ch').children, function(c){ c.classList.remove('on'); });
-      b.classList.add('on');
-    });
-    el('next').addEventListener('click', function(){
-      if(!answers[it.id]){ return; }
-      if(idx < items.length-1){ idx++; draw(); }
-      else { submit(); }
-    });
-    if(idx > 0) el('back').addEventListener('click', function(){ idx--; draw(); });
-  }
-
-  async function submit(){
-    if(submitting) return;
-    submitting = true;
-    app('<div class="card"><p class="muted"><span class="spin" style="border-top-color:#0f6b5c"></span> جاري تصحيح الاختبار…</p></div>');
-    var payload = items.map(function(it){ return { item_id: it.id, chosen: answers[it.id] || null }; });
-    try{
-      var r = await rpc('app_quiz_submit', { p_student_id:S.student.id, p_code:S.code, p_lesson_id:id, p_answers:payload });
-      if(!r || r.ok === false){ throw new Error('تعذر التصحيح'); }
-      renderResult(r, d.lesson);
-    }catch(e){
-      submitting = false;
-      app('<div class="card"><div class="msg err">'+h(e.message)+'</div><button class="btn" id="again">حاول التسليم مرة أخرى</button></div>');
-      el('again').addEventListener('click', submit);
-    }
-  }
-  draw();
+  var items = d.items.slice(0, ROUND_MAX).map(function(it){
+    return { id:it.id, prompt:it.prompt, rule_id:it.rule_id || null, choices:shuffle((it.choices||[]).slice()) };
+  });
+  S.quiz = { items:items, idx:0, answers:{}, lesson:d.lesson, id:id, submitting:false };
+  drawQ();
 }
 
-/* ====== نتيجة الاختبار + تدريب القواعد ====== */
-function renderResult(r, lesson){
-  setTitle('النتيجة', lesson.title);
-  var pct = r.total ? Math.round(r.score / r.total * 100) : 0;
-  var html = '<div class="card" style="text-align:center">' +
-    '<div class="score-ring"><b>'+r.score+'/'+r.total+'</b><span>'+pct+'%</span></div>' +
-    '<h2 style="margin-bottom:4px">'+ (pct >= 80 ? 'ممتاز!' : pct >= 50 ? 'كويس، كمّل' : 'محتاج مراجعة') +'</h2>' +
-    '<p class="muted">'+ (r.total - r.score === 0 ? 'كل الإجابات صح.' : 'عندك ' + (r.total - r.score) + ' إجابة غلط.') +'</p>' +
-    '</div>';
-  var wrong = (r.items || []).filter(function(i){ return !i.correct; });
-  if(wrong.length){
-    html += '<div class="card"><h3>الإجابات الغلط</h3>';
-    wrong.forEach(function(i){
-      html += '<div class="item-res">' +
-        '<div style="font-weight:600;margin-bottom:4px">'+h(i.prompt)+'</div>' +
-        '<div class="muted">إجابتك: <span style="color:#c0392b">'+h(i.chosen_text || '—')+'</span></div>' +
-        '<div class="muted">الصح: <span style="color:#1f8a4c;font-weight:700">'+h(i.correct_text)+'</span></div>' +
-        '</div>';
-    });
-    html += '</div>';
-  }
-  var missed = r.missed_rules || [];
-  if(missed.length){
-    html += '<div class="card"><h3>هنشرحلك القاعدة اللي غلطت فيها</h3>' +
-      '<p class="muted">دي القواعد اللي محتاجة تركيز، وكل قاعدة معاها شرح قصير وتدريب.</p></div>';
-    missed.forEach(function(m, i){
-      html += ruleCard(m, i);
-    });
-  } else {
-    html += '<div class="card"><p class="muted">مفيش قواعد محتاجة تدريب في الدرس ده.</p></div>';
-  }
-  html += '<a class="btn" href="#/lessons">رجوع للدروس</a>';
-  app(html + credit());
-  bindPractice(r.missed_rules || []);
-}
-
-function ruleCard(m, i){
-  var pr = (m.practice || []).map(function(p, j){
-    var ch = p.choices.map(function(c){
-      return '<button type="button" data-k="'+h(c.k)+'">'+h(c.t)+'</button>';
-    }).join('');
-    return '<div class="practice-q" data-item="'+h(p.id)+'">' +
-      '<div style="font-weight:600;margin-bottom:8px">'+(j+1)+'. '+h(p.prompt)+'</div>' +
-      '<div class="choices" data-role="ch">'+ch+'</div>' +
-      '</div>';
+function drawQ(){
+  var st = S.quiz, it = st.items[st.idx], n = st.items.length;
+  var chosen = st.answers[it.id] || null;
+  var chosenText = null;
+  it.choices.forEach(function(c){ if(c.k === chosen) chosenText = c.t; });
+  chip('سؤال ' + ar(st.idx+1) + ' من ' + ar(n));
+  var sent = sentHTML(it.prompt, chosenText, null);
+  var head = '<h1 style="font-size:17px">' + h(st.lesson.title) + '</h1>' +
+    '<div class="prog"><i style="width:' + Math.round((st.idx)/n*100) + '%"></i></div>' +
+    '<div class="ask">دوس على الكلمة اللي تكمّل الجملة.</div>';
+  var sheet = '<div class="sheet">' + (sent || ('<div class="sent sm" dir="ltr">' + h(it.prompt) + '</div>')) + '</div>';
+  var opts = it.choices.map(function(c){
+    var on = chosen === c.k;
+    return '<button class="opt' + (on?' on':'') + '" data-k="'+h(c.k)+'">' +
+      '<i class="tick">' + (on?'✓':'') + '</i><span class="w">'+h(c.t)+'</span></button>';
   }).join('');
-  return '<div class="rule-card" data-rule="'+h(m.rule_id)+'">' +
-    '<h3>'+h(m.title_ar)+'</h3>' +
-    '<div class="rule-txt">'+h(m.explanation_ar)+'</div>' +
-    (m.audio_url ? '<audio controls preload="none" src="'+h(m.audio_url)+'"></audio>' : '') +
-    (pr ? '<div class="practice-wrap" data-rule="'+h(m.rule_id)+'">' +
-        '<p class="muted" style="margin-top:12px">جرّب كام سؤال على نفس القاعدة:</p>' + pr +
-        '<div class="msg ok hidden" data-role="res"></div>' +
-        '<button class="btn alt" data-role="submit" data-rule="'+h(m.rule_id)+'">صحّح التدريب</button>' +
-      '</div>' : '') +
-    '</div>';
+  var last = st.idx === n-1;
+  app(head + sheet + '<div id="opts">' + opts + '</div>' +
+    '<button class="cta" id="next">' + (last ? 'سلّم الكشكول' : 'السؤال اللي بعده') + '</button>' +
+    (st.idx > 0 ? '<div style="text-align:center"><button class="link" id="back">‹ السؤال اللي فات</button></div>' : ''));
+  el('opts').addEventListener('click', function(ev){
+    var b = ev.target.closest('button.opt'); if(!b) return;
+    st.answers[it.id] = b.dataset.k;
+    Array.prototype.forEach.call(el('opts').children, function(c){
+      c.classList.remove('on');
+      c.querySelector('.tick').textContent = '';
+    });
+    b.classList.add('on');
+    b.querySelector('.tick').textContent = '✓';
+    var word = null;
+    it.choices.forEach(function(c){ if(c.k === b.dataset.k) word = c.t; });
+    var fresh = sentHTML(it.prompt, word, null);
+    if(fresh) el('app').querySelector('.sheet').innerHTML = fresh;
+  });
+  el('next').addEventListener('click', function(){
+    if(!st.answers[it.id]) return;
+    if(st.idx < n-1){ st.idx++; drawQ(); }
+    else submitQuiz();
+  });
+  if(st.idx > 0) el('back').addEventListener('click', function(){ st.idx--; drawQ(); });
 }
 
-function bindPractice(missed){
-  missed.forEach(function(m){
-    var wrap = document.querySelector('.practice-wrap[data-rule="'+m.rule_id+'"]');
-    if(!wrap) return;
-    var answers = {};
-    wrap.addEventListener('click', function(ev){
-      var b = ev.target.closest('.choices button');
-      if(b){
-        var q = b.closest('.practice-q');
-        answers[q.dataset.item] = b.dataset.k;
-        Array.prototype.forEach.call(q.querySelectorAll('.choices button'), function(c){ c.classList.remove('on'); });
-        b.classList.add('on');
-        return;
-      }
-      var sb = ev.target.closest('[data-role=submit]');
-      if(!sb) return;
-      var ids = Array.prototype.map.call(wrap.querySelectorAll('.practice-q'), function(q){ return q.dataset.item; });
-      var missing = ids.filter(function(id){ return !answers[id]; });
-      if(missing.length){ alert('جاوب على كل أسئلة التدريب الأول.'); return; }
-      var payload = ids.map(function(id){ return { item_id:id, chosen:answers[id] }; });
-      busy(sb, true);
-      rpc('app_practice_submit', { p_student_id:S.student.id, p_code:S.code, p_rule_id:m.rule_id, p_answers:payload })
-        .then(function(r){
-          busy(sb, false);
-          var resEl = wrap.querySelector('[data-role=res]');
-          if(!r || r.ok === false) throw new Error('تعذر التصحيح');
-          (r.items || []).forEach(function(it){
-            var q = wrap.querySelector('.practice-q[data-item="'+it.item_id+'"]');
-            if(!q) return;
-            Array.prototype.forEach.call(q.querySelectorAll('.choices button'), function(c){
-              if(c.dataset.k === it.correct_key) c.classList.add('right');
-              else if(c.dataset.k === answers[it.item_id]) c.classList.add('wrong');
-              c.disabled = true;
-            });
-          });
-          resEl.classList.remove('hidden');
-          resEl.textContent = 'نتيجة التدريب: ' + r.score + ' من ' + r.total + (r.score === r.total ? ' — تمام، القاعدة وضحت.' : ' — راجع الشرح فوق تاني.');
-          sb.disabled = true;
-        })
-        .catch(function(e){
-          busy(sb, false);
-          var resEl = wrap.querySelector('[data-role=res]');
-          resEl.classList.remove('hidden');
-          resEl.className = 'msg err';
-          resEl.textContent = e.message;
-        });
-    });
+async function submitQuiz(){
+  var st = S.quiz;
+  if(st.submitting) return;
+  st.submitting = true;
+  chip('');
+  app('<div class="loading"><span class="spin"></span> جاري تصحيح الكشكول…</div>');
+  var payload = st.items.map(function(it){ return { item_id:it.id, chosen: st.answers[it.id] || null }; });
+  try{
+    var r = await rpc('app_quiz_submit', { p_student_id:S.student.id, p_code:S.code, p_lesson_id:st.id, p_answers:payload });
+    if(!r || r.ok === false) throw new Error('تعذر التصحيح');
+    startFlow(r, st.lesson);
+  }catch(e){
+    st.submitting = false;
+    app('<div class="sheet"><div class="msg err">'+h(e.message)+'</div>' +
+      '<button class="cta" id="again">جرّب التسليم تاني</button></div>');
+    el('again').addEventListener('click', submitQuiz);
+  }
+}
+
+/* ====== مشهد التصحيح والتدريب ====== */
+function startFlow(r, lesson){
+  var wrong = (r.items || []).filter(function(i){ return !i.correct; });
+  var missed = r.missed_rules || [];
+  var byId = {};
+  missed.forEach(function(m){ byId[m.rule_id] = m; });
+  S.flow = { r:r, lesson:lesson, wrong:wrong, missed:missed, byId:byId,
+             wi:0, mi:0, phase: wrong.length ? 'corr' : 'result', drillAnswers:null, drillRes:null };
+  stepFlow();
+}
+
+function stepFlow(){
+  var f = S.flow;
+  if(f.phase === 'corr'){
+    if(f.wi < f.wrong.length){ drawCorrection(); return; }
+    f.phase = 'drill'; f.mi = 0;
+  }
+  if(f.phase === 'drill'){
+    while(f.mi < f.missed.length && !((f.missed[f.mi].practice||[]).length)) f.mi++;
+    if(f.mi < f.missed.length){ f.drillAnswers = null; f.drillRes = null; drawDrill(); return; }
+    f.phase = 'result';
+  }
+  drawResult();
+}
+
+function drawCorrection(){
+  var f = S.flow, item = f.wrong[f.wi], rule = f.byId[item.rule_id];
+  chip('تصحيح ' + ar(f.wi+1) + ' من ' + ar(f.wrong.length));
+  var sent = sentHTML(item.prompt, item.chosen_text, 'strike');
+  var body = '<div class="sheet">' +
+      (sent || sentFallback(item.prompt, item.chosen_text, item.correct_text, 'strike')) +
+      '<div class="fix"><span>الصح</span><b>'+h(item.correct_text)+'</b></div>' +
+    '</div>';
+  if(rule){
+    body += '<div class="voice"><div class="who">مستر إسلام بيقولك:</div>' +
+      '<p>'+rich(rule.explanation_ar)+'</p>' +
+      '<div class="rulechip">القاعدة: '+h(rule.title_ar)+'</div>' +
+      (rule.audio_url ? '<audio controls preload="none" src="'+h(rule.audio_url)+'"></audio>' : '') +
+    '</div>';
+    var np = (rule.practice||[]).length;
+    body += '<div class="stamp">' + (np
+      ? 'هنعملك ' + ar(np) + ' أسئلة على القاعدة دي، وبعدها نرجع للكشكول'
+      : 'القاعدة دي محتاجة مراجعة مع الأستاذ') + '</div>';
+  } else {
+    body += '<div class="stamp">القاعدة دي هنراجعها مع الأستاذ</div>';
+  }
+  var hasNext = f.wi < f.wrong.length - 1 || f.missed.length > 0;
+  body += '<button class="cta" id="nx">' + (hasNext ? 'يلا نجرّب' : 'شوف النتيجة') + '</button>';
+  app(body);
+  el('nx').addEventListener('click', function(){ f.wi++; stepFlow(); });
+}
+
+function drawDrill(){
+  var f = S.flow, rule = f.missed[f.mi], res = f.drillRes;
+  var practice = rule.practice || [];
+  var ans = f.drillAnswers || {};
+  chip('تدريب ' + ar(f.mi+1) + ' من ' + ar(f.missed.length));
+  var body = '<h1 style="font-size:17px">تدريب على القاعدة</h1>' +
+    '<div class="muted">'+h(rule.title_ar)+'</div>' +
+    (rule.audio_url ? '<audio controls preload="none" src="'+h(rule.audio_url)+'"></audio>' : '');
+  body += '<div class="sheet">';
+  practice.forEach(function(p, j){
+    var chosen = ans[p.id] || null;
+    var r0 = null;
+    if(res) (res.items||[]).forEach(function(x){ if(x.item_id === p.id) r0 = x; });
+    var word = null;
+    if(r0) word = (p.choices.filter(function(c){ return c.k === r0.correct_key; })[0] || {}).t;
+    var sent = sentHTML(p.prompt, r0 ? word : (chosen ? (p.choices.filter(function(c){return c.k===chosen})[0]||{}).t : null), r0 ? 'good' : null);
+    var opts = p.choices.map(function(c){
+      var cls = 'popt';
+      if(r0){
+        if(c.k === r0.correct_key) cls += ' good';
+        else if(c.k === chosen) cls += ' bad';
+      } else if(chosen === c.k) cls += ' on';
+      return '<button class="'+cls+'" data-item="'+h(p.id)+'" data-k="'+h(c.k)+'"'+(r0?' disabled':'')+'>'+h(c.t)+'</button>';
+    }).join('');
+    body += '<div class="psheet"><div class="pnum">سؤال '+ar(j+1)+'</div>' +
+      (sent || ('<div class="sent sm" dir="ltr">'+h(p.prompt)+'</div>')) +
+      '<div class="prow">'+opts+'</div></div>';
+  });
+  body += '</div>';
+  if(res){
+    var good = res.score === res.total;
+    body += '<div class="msg '+(good?'ok':'info')+'">نتيجة التدريب: '+ar(res.score)+' من '+ar(res.total)+
+      (good ? ' — تمام، القاعدة وضحت.' : ' — بص على الصح فوق، وكمّل.') + '</div>';
+    body += '<button class="cta" id="done">خلصنا</button>';
+  } else {
+    body += '<div id="dmsg"></div><button class="cta" id="sub">صحّح التدريب</button>';
+  }
+  app('<div id="drill">' + body + '</div>');
+  if(res){
+    el('done').addEventListener('click', function(){ f.mi++; stepFlow(); });
+    return;
+  }
+  el('drill').addEventListener('click', function(ev){
+    var b = ev.target.closest('button.popt'); if(!b) return;
+    f.drillAnswers = f.drillAnswers || {};
+    f.drillAnswers[b.dataset.item] = b.dataset.k;
+    var pr = b.parentNode;
+    Array.prototype.forEach.call(pr.children, function(c){ c.classList.remove('on'); });
+    b.classList.add('on');
+    var p = practice.filter(function(x){ return x.id === b.dataset.item; })[0];
+    var w = (p.choices.filter(function(c){ return c.k === b.dataset.k; })[0] || {}).t;
+    var box = b.closest('.psheet');
+    var sentEl = box.querySelector('.sent');
+    if(sentEl){
+      var fresh = sentHTML(p.prompt, w, null);
+      if(fresh) sentEl.outerHTML = fresh;
+    }
+  });
+  el('sub').addEventListener('click', async function(){
+    var a = f.drillAnswers || {};
+    var missing = practice.filter(function(p){ return !a[p.id]; });
+    if(missing.length){ el('dmsg').innerHTML = '<div class="msg err">جاوب على كل أسئلة التدريب الأول.</div>'; return; }
+    busy(el('sub'), true);
+    var payload = practice.map(function(p){ return { item_id:p.id, chosen: a[p.id] }; });
+    try{
+      var r = await rpc('app_practice_submit', { p_student_id:S.student.id, p_code:S.code, p_rule_id:rule.rule_id, p_answers:payload });
+      if(!r || r.ok === false) throw new Error('تعذر تصحيح التدريب');
+      f.drillRes = r; f.drillAnswers = a;
+      drawDrill();
+    }catch(e){
+      busy(el('sub'), false);
+      el('dmsg').innerHTML = '<div class="msg err">'+h(e.message)+'</div>';
+    }
   });
 }
 
-/* ====== لوحة الأستاذ ====== */
+function drawResult(){
+  var f = S.flow, r = f.r;
+  chip('');
+  var pct = r.total ? Math.round(r.score / r.total * 100) : 0;
+  var allGood = r.score === r.total;
+  var body = '<div class="sheet center" style="padding:22px 16px">' +
+    '<div style="font-family:Ruqaa,serif;font-size:40px;line-height:1.3;font-weight:700">' +
+      ar(r.score) + ' من ' + ar(r.total) + '</div>' +
+    '<div class="muted">'+h(f.lesson.title)+'</div>' +
+    '<div class="muted" style="margin-top:6px">' +
+      (allGood ? 'كله صح. تمام.' : 'اتصحح، والقواعد اللي غلطت فيها اتدربت عليها.') + '</div>' +
+  '</div>';
+  body += '<div class="sheet"><h3>الأسئلة</h3>';
+  (r.items||[]).forEach(function(it, i){
+    var sent = it.correct ? sentHTML(it.prompt, it.correct_text, 'good')
+                          : sentHTML(it.prompt, it.chosen_text, 'strike');
+    body += '<div class="psheet">' +
+      '<div class="flex" style="gap:6px"><span class="pnum">سؤال '+ar(i+1)+'</span>' +
+      '<span class="spacer"></span>' +
+      '<span class="qm '+(it.correct?'ok':'no')+'">'+(it.correct?'✓':'✗')+'</span></div>' +
+      (sent || sentFallback(it.prompt, it.correct?null:it.chosen_text, it.correct_text, it.correct?'good':'strike')) +
+      (it.correct ? '' : '<div class="mini">الصح: <b class="en" style="color:#1c7a45">'+h(it.correct_text)+'</b></div>') +
+      '</div>';
+  });
+  body += '</div>';
+  if((f.missed||[]).length){
+    body += '<div class="sheet"><h3>القواعد اللي وقفت عندها</h3><div class="flex">' +
+      f.missed.map(function(m){ return '<span class="rulechip" style="margin-top:0">'+h(m.title_ar)+'</span>'; }).join('') +
+      '</div></div>';
+  }
+  body += '<a class="cta dark" href="#/lessons">رجوع للدروس</a>';
+  app(body);
+}
+
+/* ====== كشكول الأستاذ ====== */
 function adminTabs(active){
   var tabs = [['students','الطلاب'],['lessons','الدروس والأسئلة'],['results','النتائج'],['profile','مستوى الطلاب']];
   return '<div class="tabs">' + tabs.map(function(t){
@@ -522,16 +732,23 @@ function bindTabs(){
     renderAdmin();
   });
 }
+function adminOut(){
+  return '<div style="text-align:center"><button class="link" id="aout">خروج من كشكول الأستاذ</button></div>';
+}
+function bindOut(){
+  var b = el('aout');
+  if(b) b.addEventListener('click', function(){ S.adminPass = null; S.adminTab = 'students'; go('#/'); });
+}
 
 async function renderAdmin(){
-  setTitle('لوحة الأستاذ', 'Mr. Islam Mahmoud · 01080536134');
+  chip('كشكول الأستاذ');
   if(!S.adminPass){
-    app('<div class="card"><h2>دخول الأستاذ</h2>' +
-      '<p class="muted">اكتب كلمة السر الخاصة بلوحة التحكم.</p>' +
+    app('<h1>كشكول الأستاذ</h1>' +
+      '<div class="sheet"><p class="muted">اكتب كلمة السر بتاعتك.</p>' +
       '<input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password">' +
       '<div id="aerr"></div>' +
-      '<button class="btn" id="login">دخول</button>' +
-      '<p class="muted" style="margin-top:14px"><a href="#/lessons">رجوع لصفحة الطالب</a></p></div>' + credit());
+      '<button class="cta" id="login">افتح الكشكول</button>' +
+      '<div style="text-align:center"><a class="link" href="#/lessons">رجوع لكشكول الطالب</a></div></div>');
     el('login').addEventListener('click', async function(){
       var pw = el('pw').value;
       if(!pw) return;
@@ -539,22 +756,22 @@ async function renderAdmin(){
       try{
         var r = await rpc('admin_login', { p_pass: pw });
         if(r && r.ok){ S.adminPass = pw; renderAdmin(); }
-        else { el('aerr').innerHTML = '<div class="msg err">كلمة السر غلط.</div>'; busy(el('login'), false); }
+        else { el('aerr').innerHTML = '<div class="msg err">كلمة السر مش صح.</div>'; busy(el('login'), false); }
       }catch(e){ el('aerr').innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; busy(el('login'), false); }
     });
     el('pw').addEventListener('keydown', function(e){ if(e.key==='Enter') el('login').click(); });
     return;
   }
   var tab = S.adminTab || 'students';
-  app('<div class="card"><p class="muted">جاري التحميل…</p></div>');
+  app('<div class="loading">جاري فتح الكشكول…</div>');
   try{
     if(tab === 'students') await adminStudents();
     else if(tab === 'lessons') await adminLessons();
     else if(tab === 'results') await adminResults();
     else await adminProfile();
   }catch(e){
-    app(adminTabs(tab) + '<div class="card"><div class="msg err">'+h(e.message)+'</div>' +
-      '<button class="btn ghost" id="relog">تسجيل الخروج من اللوحة</button></div>');
+    app(adminTabs(tab) + '<div class="sheet"><div class="msg err">'+h(e.message)+'</div>' +
+      '<button class="sbtn" id="relog">تسجيل الخروج من الكشكول</button></div>');
     el('relog').addEventListener('click', function(){ S.adminPass = null; renderAdmin(); });
     bindTabs();
   }
@@ -563,30 +780,33 @@ async function renderAdmin(){
 async function adminStudents(){
   var d = await rpc('admin_overview', { p_pass:S.adminPass });
   if(!d || d.ok === false){ S.adminPass = null; renderAdmin(); return; }
-  var rows = (d.students || []).map(function(s){
-    return '<tr><td>'+h(s.name)+'<div class="muted" style="font-size:12px">'+(s.attempts_count||0)+' اختبار</div></td>' +
+  var students = d.students || [];
+  var rows = students.map(function(s){
+    return '<tr><td class="nm">'+h(s.name)+'<div class="mini">'+ar(s.attempts_count||0)+' اختبار</div></td>' +
       '<td><span class="code-chip">'+h(s.code)+'</span></td>' +
-      '<td style="white-space:nowrap"><button class="btn small ghost" data-copy="'+h(s.code)+'">نسخ</button> ' +
-      '<button class="btn small danger" data-del="'+h(s.id)+'" data-name="'+h(s.name)+'">حذف</button></td></tr>';
+      '<td style="white-space:nowrap"><button class="sbtn" data-copy="'+h(s.code)+'">نسخ</button> ' +
+      '<button class="sbtn danger" data-del="'+h(s.id)+'" data-name="'+h(s.name)+'">حذف</button></td></tr>';
   }).join('');
-  app(adminTabs('students') +
-    '<div class="card">' +
-      '<h2>إضافة طالب</h2>' +
-      '<p class="muted">اكتب اسم الطالب، واضغط «إضافة». هيتولّد له كود من 4 أرقام. ابعت للطالب: لينك المنصة + اسمه + الكود.</p>' +
+  app('<div id="adm">' + adminTabs('students') +
+    (S.flash ? '<div class="sheet" style="border-color:#4b9b6a"><h3 style="color:#1c7a45">تمت الإضافة</h3>' +
+      '<p><b>'+h(S.flash.name)+'</b> &middot; الكود: <span class="code-chip" style="font-size:19px">'+h(S.flash.code)+'</span></p>' +
+      '<p class="muted" style="margin-bottom:0">ابعتله لينك الكشكول + اسمه زي ما هو مكتوب + الكود ده.</p></div>' : '') +
+    '<div class="sheet"><h2>إضافة طالب</h2>' +
+      '<p class="muted">اكتب اسم الطالب واضغط إضافة. هيتولّد كود من ٤ أرقام.</p>' +
       '<input id="sname" type="text" placeholder="اسم الطالب" autocomplete="off">' +
       '<div id="smsg"></div>' +
-      '<button class="btn" id="add">إضافة الطالب</button>' +
+      '<button class="cta" id="add">إضافة الطالب</button></div>' +
+    '<div class="sheet"><h3>الطلاب ('+ar(students.length)+')</h3>' +
+      (rows ? '<table class="reg"><thead><tr><th>الطالب</th><th>الكود</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'
+            : '<p class="muted">مفيش طلاب لسه.</p>') +
     '</div>' +
-    '<div class="card">' +
-      '<h3>الطلاب ('+ (d.students||[]).length +')</h3>' +
-      (rows ? '<table class="res"><thead><tr><th>الاسم</th><th>الكود</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'
-            : '<p class="muted">لا يوجد طلاب بعد.</p>') +
-    '</div>' +
-    '<div class="card"><h3>ملخص</h3><p class="muted">' +
-      'طلاب: '+(d.stats?d.stats.students:0)+' · دروس: '+(d.stats?d.stats.lessons:0)+' · اختبارات مسلّمة: '+(d.stats?d.stats.attempts:0)+
-      '</p><p class="muted">لينك الطلاب: <span class="code-chip" style="direction:ltr">'+h(location.origin + location.pathname)+'</span></p></div>' +
-    credit());
-  bindTabs();
+    '<div class="sheet flat"><h3>الملخص</h3><p class="muted" style="margin-bottom:4px">' +
+      'طلاب: '+ar(d.stats?d.stats.students:0)+' &middot; دروس: '+ar(d.stats?d.stats.lessons:0)+
+      ' &middot; اختبارات مسلّمة: '+ar(d.stats?d.stats.attempts:0)+'</p>' +
+      '<p class="mini">لينك الطلاب: <span class="code-chip" style="direction:ltr">'+h(location.origin + location.pathname)+'</span></p></div>' +
+    adminOut() + '</div>');
+  bindTabs(); bindOut();
+  if(S.flash){ var f = S.flash; S.flash = null; }
   el('add').addEventListener('click', async function(){
     var name = (el('sname').value||'').trim();
     if(!name){ el('smsg').innerHTML = '<div class="msg err">اكتب اسم الطالب.</div>'; return; }
@@ -598,27 +818,20 @@ async function adminStudents(){
       renderAdmin();
     }catch(e){ el('smsg').innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; busy(el('add'), false); }
   });
-  el('app').addEventListener('click', function(ev){
+  el('adm').addEventListener('click', function(ev){
     var c = ev.target.closest('[data-copy]');
-    if(c){ navigator.clipboard && navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'تم النسخ'; setTimeout(function(){ c.textContent='نسخ'; }, 1500); return; }
+    if(c){
+      if(navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy);
+      c.textContent = 'تم النسخ';
+      setTimeout(function(){ c.textContent = 'نسخ'; }, 1500);
+      return;
+    }
     var dl = ev.target.closest('[data-del]');
     if(dl){
       if(!confirm('حذف الطالب «'+dl.dataset.name+'» وكل نتائجه؟')) return;
       rpc('admin_del_student', { p_pass:S.adminPass, p_id:dl.dataset.del }).then(function(){ renderAdmin(); });
     }
   });
-  if(S.flash){
-    var f = S.flash; S.flash = null;
-    var box = document.createElement('div');
-    box.className = 'card';
-    box.style.borderColor = 'var(--ok)';
-    box.innerHTML = '<h3 style="color:var(--ok)">تم إضافة الطالب</h3>' +
-      '<p><b>'+h(f.name)+'</b></p>' +
-      '<p>الكود: <span class="code-chip" style="font-size:22px">'+h(f.code)+'</span></p>' +
-      '<p class="muted">ابعت له: لينك المنصة، اسمه زي ما هو مكتوب، والكود ده.</p>';
-    el('app').insertBefore(box, el('app').children[1] || null);
-    window.scrollTo(0,0);
-  }
 }
 
 async function adminLessons(){
@@ -628,38 +841,37 @@ async function adminLessons(){
   var lessonOpts = lessons.map(function(l){ return '<option value="'+h(l.id)+'">'+h(l.title)+'</option>'; }).join('');
   var ruleOpts = rules.map(function(r){ return '<option value="'+h(r.id)+'">'+h(r.title_ar)+'</option>'; }).join('');
   var lrows = lessons.map(function(l){
-    return '<div style="border-top:1px solid var(--line);padding:10px 0">' +
-      '<div class="flex"><b style="flex:1">'+h(l.title)+'</b>' +
-      '<span class="badge">'+(l.items_count||0)+' سؤال</span>' +
-      '<button class="btn small danger" data-dlesson="'+h(l.id)+'" data-name="'+h(l.name||l.title)+'">حذف</button></div>' +
-      '<details style="margin-top:6px"><summary class="muted" style="cursor:pointer">عرض أسئلة الدرس</summary>' +
-      '<div data-items="'+h(l.id)+'" class="muted">…</div></details>' +
+    return '<div style="border-top:1px solid #e3d9c1;padding:9px 0">' +
+      '<div class="flex"><b style="flex:1;font-size:14px">'+h(l.title)+'</b>' +
+      '<span class="mini">'+ar(l.items_count||0)+' سؤال</span>' +
+      '<button class="sbtn danger" data-dlesson="'+h(l.id)+'" data-name="'+h(l.name||l.title)+'">حذف</button></div>' +
+      '<details><summary>شوف الأسئلة</summary><div data-items="'+h(l.id)+'" class="mini">…</div></details>' +
       '</div>';
   }).join('');
-  app(adminTabs('lessons') +
-    '<div class="card"><h2>إضافة درس</h2>' +
+  app('<div id="adm">' + adminTabs('lessons') +
+    '<div class="sheet"><h2>إضافة درس</h2>' +
       '<label class="fld">عنوان الدرس</label><input id="ltitle" type="text" placeholder="مثال: Present Simple">' +
       '<label class="fld">نوع الشرح</label>' +
       '<select id="ltype"><option value="text">شرح مكتوب</option><option value="video">فيديو (يوتيوب أو لينك mp4)</option></select>' +
       '<label class="fld">الشرح المكتوب</label><textarea id="ltext" placeholder="اكتب شرح الدرس هنا…"></textarea>' +
       '<label class="fld">لينك الفيديو <span class="hint">لو اخترت فيديو</span></label>' +
       '<input id="lvideo" type="text" dir="ltr" placeholder="https://youtu.be/…">' +
-      '<div id="lmsg"></div><button class="btn" id="addlesson">إضافة الدرس</button></div>' +
-    '<div class="card"><h3>الدروس ('+lessons.length+')</h3>' + (lrows || '<p class="muted">لا يوجد دروس بعد.</p>') + '</div>' +
-    '<div class="card"><h2>إضافة سؤال</h2>' +
-      '<p class="muted">كل سؤال مربوط بقاعدة. لو الطالب غلط، التطبيق يشرحله القاعدة ويديله تدريب عليها.</p>' +
+      '<div id="lmsg"></div><button class="cta" id="addlesson">إضافة الدرس</button></div>' +
+    '<div class="sheet"><h3>الدروس ('+ar(lessons.length)+')</h3>' + (lrows || '<p class="muted">مفيش دروس لسه.</p>') + '</div>' +
+    '<div class="sheet"><h2>إضافة سؤال</h2>' +
+      '<p class="muted">كل سؤال مربوط بقاعدة. لو الطالب غلط، الكشكول يشرحله القاعدة ويديله تدريب عليها.</p>' +
       '<label class="fld">الدرس</label><select id="ilesson"><option value="">بنك القواعد (مش تابع لدرس)</option>'+lessonOpts+'</select>' +
       '<label class="fld">القاعدة</label><select id="irule">'+ruleOpts+'</select>' +
-      '<label class="fld">نص السؤال</label><input id="iprompt" type="text" placeholder="مثال: I need some ___ about the course.">' +
+      '<label class="fld">نص السؤال</label><input id="iprompt" type="text" dir="ltr" placeholder="I need some ___ about the course.">' +
       '<label class="fld">الاختيارات <span class="hint">اكتب 2 على الأقل</span></label>' +
-      '<input id="ic1" type="text" placeholder="الاختيار 1" style="margin-bottom:8px">' +
-      '<input id="ic2" type="text" placeholder="الاختيار 2" style="margin-bottom:8px">' +
-      '<input id="ic3" type="text" placeholder="الاختيار 3 (اختياري)" style="margin-bottom:8px">' +
-      '<input id="ic4" type="text" placeholder="الاختيار 4 (اختياري)">' +
+      '<input id="ic1" type="text" dir="ltr" placeholder="الاختيار 1" style="margin-bottom:8px">' +
+      '<input id="ic2" type="text" dir="ltr" placeholder="الاختيار 2" style="margin-bottom:8px">' +
+      '<input id="ic3" type="text" dir="ltr" placeholder="الاختيار 3 (اختياري)" style="margin-bottom:8px">' +
+      '<input id="ic4" type="text" dir="ltr" placeholder="الاختيار 4 (اختياري)">' +
       '<label class="fld">الإجابة الصح</label><select id="icorrect"><option value="1">الاختيار 1</option><option value="2">الاختيار 2</option><option value="3">الاختيار 3</option><option value="4">الاختيار 4</option></select>' +
-      '<div id="imsg"></div><button class="btn" id="additem">إضافة السؤال</button></div>' +
-    credit());
-  bindTabs();
+      '<div id="imsg"></div><button class="cta" id="additem">إضافة السؤال</button></div>' +
+    adminOut() + '</div>');
+  bindTabs(); bindOut();
   el('addlesson').addEventListener('click', async function(){
     var t = (el('ltitle').value||'').trim();
     if(!t){ el('lmsg').innerHTML = '<div class="msg err">اكتب عنوان الدرس.</div>'; return; }
@@ -676,12 +888,10 @@ async function adminLessons(){
     var texts = [el('ic1').value, el('ic2').value, el('ic3').value, el('ic4').value].map(function(v){ return (v||'').trim(); });
     var choices = [];
     texts.forEach(function(t, i){ if(t) choices.push({ k:String(i+1), t:t }); });
-    var ci = parseInt(el('icorrect').value, 10);
-    var correct = String(ci);
-    var okCorrect = choices.some(function(c){ return c.k === correct; });
+    var correct = el('icorrect').value;
     if(!prompt){ el('imsg').innerHTML = '<div class="msg err">اكتب نص السؤال.</div>'; return; }
     if(choices.length < 2){ el('imsg').innerHTML = '<div class="msg err">اكتب اختيارين على الأقل.</div>'; return; }
-    if(!okCorrect){ el('imsg').innerHTML = '<div class="msg err">اختار إجابة صح من الاختيارات المكتوبة.</div>'; return; }
+    if(!choices.some(function(c){ return c.k === correct; })){ el('imsg').innerHTML = '<div class="msg err">اختار إجابة صح من الاختيارات المكتوبة.</div>'; return; }
     if(!el('irule').value){ el('imsg').innerHTML = '<div class="msg err">أضف قاعدة الأول من تبويب «مستوى الطلاب».</div>'; return; }
     busy(el('additem'), true);
     try{
@@ -693,7 +903,7 @@ async function adminLessons(){
       setTimeout(function(){ renderAdmin(); }, 900);
     }catch(e){ el('imsg').innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; busy(el('additem'), false); }
   });
-  el('app').addEventListener('click', async function(ev){
+  el('adm').addEventListener('click', async function(ev){
     var dl = ev.target.closest('[data-dlesson]');
     if(dl){
       if(!confirm('حذف الدرس «'+dl.dataset.name+'» وكل أسئلته؟')) return;
@@ -706,7 +916,7 @@ async function adminLessons(){
       renderAdmin(); return;
     }
   });
-  el('app').addEventListener('toggle', async function(ev){
+  el('adm').addEventListener('toggle', async function(ev){
     var dt = ev.target;
     if(dt.tagName !== 'DETAILS' || !dt.open) return;
     var box = dt.querySelector('[data-items]');
@@ -717,15 +927,15 @@ async function adminLessons(){
       var items = (r && r.items) || [];
       box.innerHTML = items.length ? items.map(function(it){
         var ch = (it.choices||[]).map(function(c){
-          var mark = c.k === it.correct_key ? ' ✅' : '';
-          return '<span style="display:inline-block;margin-left:10px">'+h(c.t)+mark+'</span>';
+          var mark = c.k === it.correct_key ? ' ✓' : '';
+          return '<span class="en" style="display:inline-block;margin-left:10px">'+h(c.t)+mark+'</span>';
         }).join('');
-        return '<div style="padding:6px 0;border-top:1px dashed var(--line)">' +
-          '<div style="color:var(--ink)">'+h(it.prompt)+'</div>' +
-          '<div style="font-size:13px">'+ch+'</div>' +
-          '<div style="font-size:12px;color:#8a4d0a">قاعدة: '+h(it.rule_title||it.rule_id)+'</div>' +
-          '<button class="btn small danger" data-ditem="'+h(it.id)+'">حذف السؤال</button></div>';
-      }).join('') : '<p class="muted">لا أسئلة في الدرس ده.</p>';
+        return '<div style="padding:6px 0;border-top:1px dashed #e3d9c1">' +
+          '<div style="color:var(--ink);font-size:13px" class="en">'+h(it.prompt)+'</div>' +
+          '<div>'+ch+'</div>' +
+          '<div style="color:#8a4d0a">قاعدة: '+h(it.rule_title||it.rule_id)+'</div>' +
+          '<button class="sbtn danger" data-ditem="'+h(it.id)+'">حذف السؤال</button></div>';
+      }).join('') : '<p class="muted">مفيش أسئلة في الدرس ده.</p>';
     }catch(e){ box.innerHTML = '<div class="msg err">'+h(e.message)+'</div>'; }
   }, true);
 }
@@ -743,45 +953,56 @@ async function adminResults(){
   }).join('');
   var r = await rpc('admin_results', { p_pass:S.adminPass, p_lesson_id:(f.lesson||null), p_student_id:(f.student||null) });
   var rows = (r && r.rows) || [];
-  var body = rows.length ? rows.map(function(x){
-    var pct = x.total ? Math.round(x.score / x.total * 100) : 0;
-    var cls = pct >= 80 ? 'ok' : pct >= 50 ? '' : 'bad';
-    return '<tr><td>'+h(x.student_name)+'</td><td>'+h(x.lesson_title)+'</td>' +
-      '<td><span class="badge '+cls+'">'+x.score+'/'+x.total+'</span></td>' +
-      '<td class="muted" style="font-size:12px">'+h((x.at||'').slice(0,16).replace('T',' '))+'</td>' +
-      '<td><button class="btn small ghost" data-attempt="'+h(x.attempt_id)+'">تفاصيل</button></td></tr>';
-  }).join('') : '';
-  app(adminTabs('results') +
-    '<div class="card"><h2>النتائج</h2>' +
+  var groups = [], byKey = {};
+  rows.forEach(function(x){
+    var k = x.lesson_title || '';
+    if(!byKey[k]){ byKey[k] = { title:k, rows:[] }; groups.push(byKey[k]); }
+    byKey[k].rows.push(x);
+  });
+  var regs = groups.map(function(g){
+    var body = g.rows.map(function(x){
+      return '<tr>' +
+        '<td class="nm">'+h(x.student_name)+'</td>' +
+        '<td><span class="mark '+(x.total && x.score===x.total?'ok':'')+'">'+ar(x.score)+' من '+ar(x.total)+'</span></td>' +
+        '<td class="mini">'+h((x.at||'').slice(0,10))+'</td>' +
+        '<td><button class="sbtn" data-attempt="'+h(x.attempt_id)+'">شوف</button></td></tr>' +
+        '<tr class="hidden" data-row="'+h(x.attempt_id)+'"><td colspan="4"></td></tr>';
+    }).join('');
+    return '<div class="sheet"><h3>'+h(g.title)+'</h3>' +
+      '<table class="reg"><thead><tr><th>الطالب</th><th>الدرجة</th><th>التاريخ</th><th></th></tr></thead>' +
+      '<tbody>'+body+'</tbody></table></div>';
+  }).join('');
+  app('<div id="adm">' + adminTabs('results') +
+    '<div class="sheet"><h2>النتائج</h2>' +
       '<label class="fld">الدرس</label><select id="fl">'+lOpts+'</select>' +
       '<label class="fld">الطالب</label><select id="fs">'+sOpts+'</select>' +
-      '<div id="rmsg"></div>' +
-      (body ? '<table class="res" style="margin-top:12px"><thead><tr><th>الطالب</th><th>الدرس</th><th>النتيجة</th><th>التاريخ</th><th></th></tr></thead><tbody>'+body+'</tbody></table>'
-            : '<p class="muted" style="margin-top:12px">مفيش نتائج بالفلتر ده لسه.</p>') +
     '</div>' +
-    '<div class="card hidden" id="detail"></div>' +
-    credit());
-  bindTabs();
+    (regs || '<div class="sheet"><p class="muted">مفيش نتائج بالفلتر ده لسه.</p></div>') +
+    adminOut() + '</div>');
+  bindTabs(); bindOut();
   function reload(){ S.resFilter = { lesson:el('fl').value, student:el('fs').value }; renderAdmin(); }
   el('fl').addEventListener('change', reload);
   el('fs').addEventListener('change', reload);
-  el('app').addEventListener('click', async function(ev){
+  el('adm').addEventListener('click', async function(ev){
     var b = ev.target.closest('[data-attempt]'); if(!b) return;
-    var box = el('detail');
-    box.classList.remove('hidden');
-    box.innerHTML = '<p class="muted">جاري التحميل…</p>';
-    var a = await rpc('admin_attempt', { p_pass:S.adminPass, p_attempt_id:b.dataset.attempt });
+    var id = b.dataset.attempt;
+    var row = el('adm').querySelector('[data-row="'+id+'"]');
+    if(row && !row.classList.contains('hidden')){ row.classList.add('hidden'); b.textContent = 'شوف'; return; }
+    if(!row) return;
+    row.classList.remove('hidden');
+    b.textContent = 'اقفل';
+    var cell = row.querySelector('td');
+    cell.innerHTML = '<div class="mini">جاري التحميل…</div>';
+    var a = await rpc('admin_attempt', { p_pass:S.adminPass, p_attempt_id:id });
     var items = (a && a.items) || [];
-    box.innerHTML = '<h3>تفاصيل المحاولة</h3>' +
-      (a && a.attempt ? '<p class="muted">'+h(a.attempt.student_name)+' — '+h(a.attempt.lesson_title)+' — '+a.attempt.score+'/'+a.attempt.total+'</p>' : '') +
+    cell.innerHTML = (a && a.attempt ? '<div class="mini" style="margin-bottom:6px">'+h(a.attempt.student_name)+' — '+h(a.attempt.lesson_title)+' — '+ar(a.attempt.score)+' من '+ar(a.attempt.total)+'</div>' : '') +
       items.map(function(it){
-        return '<div class="item-res"><div style="font-weight:600">'+h(it.prompt)+'</div>' +
-          '<div class="muted">إجابته: '+h(it.chosen_text||'—')+'</div>' +
-          '<div class="muted">الصح: <b style="color:'+(it.correct?'#1f8a4c':'#c0392b')+'">'+h(it.correct_text)+'</b></div>' +
-          (it.rule_title ? '<div class="muted" style="font-size:12.5px">قاعدة: '+h(it.rule_title)+'</div>' : '') +
+        return '<div style="padding:5px 0;border-top:1px dashed #e3d9c1">' +
+          '<div class="en" style="font-size:12.5px;color:var(--ink)">'+h(it.prompt)+'</div>' +
+          '<div class="mini">إجابته: <span class="en">'+h(it.chosen_text||'—')+'</span> &middot; الصح: <b class="en" style="color:'+(it.correct?'#1c7a45':'#b3261e')+'">'+h(it.correct_text)+'</b></div>' +
+          (it.rule_title ? '<div class="mini" style="color:#8a4d0a">قاعدة: '+h(it.rule_title)+'</div>' : '') +
           '</div>';
       }).join('');
-    box.scrollIntoView({ behavior:'smooth', block:'start' });
   });
 }
 
@@ -789,7 +1010,10 @@ async function adminProfile(){
   var d = await rpc('admin_overview', { p_pass:S.adminPass });
   if(!d || d.ok === false){ S.adminPass = null; renderAdmin(); return; }
   var students = d.students || [];
-  if(!students.length){ app(adminTabs('profile') + '<div class="card"><p class="muted">أضف طلاب الأول.</p></div>' + credit()); bindTabs(); return; }
+  if(!students.length){
+    app('<div id="adm">' + adminTabs('profile') + '<div class="sheet"><p class="muted">ضيف طلاب الأول.</p></div>' + adminOut() + '</div>');
+    bindTabs(); bindOut(); return;
+  }
   var sel = S.profStudent && students.some(function(s){ return s.id === S.profStudent; }) ? S.profStudent : students[0].id;
   S.profStudent = sel;
   var p = await rpc('admin_rule_profile', { p_pass:S.adminPass, p_student_id:sel });
@@ -798,31 +1022,30 @@ async function adminProfile(){
   var body = rows.length ? rows.map(function(r){
     var total = (r.right||0) + (r.wrong||0);
     var pct = total ? Math.round(r.right / total * 100) : 0;
-    var label = pct >= 80 ? '<span class="badge ok">ثابت</span>' : pct >= 50 ? '<span class="badge">متوسط</span>' : '<span class="badge bad">محتاج مراجعة</span>';
-    return '<tr><td>'+h(r.title_ar)+'<div class="muted" style="font-size:12px">صح '+r.right+' · غلط '+r.wrong+'</div></td>' +
-      '<td>'+label+'</td><td style="min-width:70px"><div class="bar" style="margin:0"><i style="width:'+pct+'%"></i></div></td></tr>';
+    return '<tr><td class="nm">'+h(r.title_ar)+'<div class="mini">صح '+ar(r.right)+' &middot; غلط '+ar(r.wrong)+'</div></td>' +
+      '<td style="min-width:64px"><div class="prog" style="margin:6px 0 0"><i style="width:'+pct+'%;background:'+(pct>=70?'#4b9b6a':'#b3261e')+'"></i></div></td></tr>';
   }).join('') : '';
-  app(adminTabs('profile') +
-    '<div class="card"><h2>مستوى الطالب في القواعد</h2>' +
+  app('<div id="adm">' + adminTabs('profile') +
+    '<div class="sheet"><h2>مستوى الطالب في القواعد</h2>' +
       '<label class="fld">الطالب</label><select id="ps">'+sOpts+'</select>' +
-      (body ? '<table class="res" style="margin-top:12px"><thead><tr><th>القاعدة</th><th>الحالة</th><th>النسبة</th></tr></thead><tbody>'+body+'</tbody></table>'
-            : '<p class="muted" style="margin-top:12px">الطالب ده لسه مجاوبش أي سؤال.</p>') +
+      (body ? '<table class="reg" style="margin-top:10px"><thead><tr><th>القاعدة</th><th>الحال</th></tr></thead><tbody>'+body+'</tbody></table>'
+            : '<p class="muted" style="margin-top:10px">الطالب ده لسه مجاوبش أي سؤال.</p>') +
     '</div>' +
-    '<div class="card"><h3>القواعد</h3>' +
-      '<p class="muted">القواعد اللي بتبني عليها الأسئلة والتدريب.</p>' +
-      '<details><summary class="muted" style="cursor:pointer">إضافة قاعدة جديدة</summary>' +
+    '<div class="sheet"><h3>القواعد</h3>' +
+      '<details><summary>إضافة قاعدة جديدة</summary>' +
         '<label class="fld">كود القاعدة (إنجليزي بدون مسافات)</label><input id="rid" type="text" dir="ltr" placeholder="e.g. uncountable_no_s">' +
         '<label class="fld">اسم القاعدة بالعربي</label><input id="rtitle" type="text" placeholder="مثال: الأسماء غير المعدودة">' +
         '<label class="fld">شرح القاعدة</label><textarea id="rexpl" placeholder="شرح قصير بالعربي…"></textarea>' +
         '<label class="fld">لينك صوت الشرح <span class="hint">اختياري</span></label><input id="raudio" type="text" dir="ltr" placeholder="https://…">' +
-        '<div id="rmsg2"></div><button class="btn" id="addrule">إضافة القاعدة</button>' +
+        '<div id="rmsg2"></div><button class="cta" id="addrule">إضافة القاعدة</button>' +
       '</details>' +
-      '<div style="margin-top:10px">' + (d.rules||[]).map(function(r){
-        return '<div class="flex" style="border-top:1px solid var(--line);padding:8px 0"><span style="flex:1">'+h(r.title_ar)+'</span>' +
-          '<span class="code-chip" style="font-size:12px">'+h(r.id)+'</span></div>';
+      '<div style="margin-top:8px">' + (d.rules||[]).map(function(r){
+        return '<div class="flex" style="border-top:1px solid #e3d9c1;padding:7px 0">' +
+          '<span style="flex:1;font-size:13.5px">'+h(r.title_ar)+'</span>' +
+          '<span class="code-chip" style="font-size:11px">'+h(r.id)+'</span></div>';
       }).join('') + '</div>' +
-    '</div>' + credit());
-  bindTabs();
+    '</div>' + adminOut() + '</div>');
+  bindTabs(); bindOut();
   el('ps').addEventListener('change', function(){ S.profStudent = el('ps').value; renderAdmin(); });
   el('addrule').addEventListener('click', async function(){
     var id = (el('rid').value||'').trim().replace(/\s+/g,'_');
@@ -838,7 +1061,6 @@ async function adminProfile(){
 }
 
 /* ====== بدء ====== */
-el('logout').addEventListener('click', function(){ clearSession(); go('#/'); });
 loadSession();
 route();
 </script>
