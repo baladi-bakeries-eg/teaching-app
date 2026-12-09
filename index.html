@@ -71,7 +71,7 @@ p{margin:0 0 9px}
 .sheet.center{text-align:center}
 .sent{font-size:23px;line-height:2;direction:ltr;text-align:left;font-weight:700;color:var(--ink)}
 .sent.sm{font-size:18px;line-height:1.9}
-.blank{display:inline;padding:0 12px;color:#cfc4a8;font-weight:800;text-decoration:underline dashed #bfae8c;text-decoration-thickness:2.5px;text-underline-offset:7px}
+.blank{display:inline;padding:0 12px;color:#cfc4a8;font-weight:800;text-decoration:underline dashed #bfae8c;text-decoration-thickness:2.5px;text-underline-offset:3px}
 .blank.filled{background:var(--marker);color:var(--ink);padding:0 7px;text-decoration:underline solid var(--ink);text-decoration-thickness:2.5px}
 .blank.good{background:#eaf7ee;color:var(--green);padding:0 7px;text-decoration:underline solid #4b9b6a;text-decoration-thickness:1.5px}
 .strike{position:relative;color:var(--red);display:inline-block;padding:0 3px;white-space:nowrap}
@@ -289,7 +289,7 @@ function sentHTML(prompt, word, mode){
   if(!m) return null;
   var i = p.indexOf(m[0]);
   var before = p.slice(0, i), after = p.slice(i + m[0].length), w;
-  if(!word) w = '<span class="blank">···</span>';
+  if(!word) w = '<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>';
   else if(mode === 'strike') w = '<span class="strike">' + h(word) + '</span>';
   else if(mode === 'good') w = '<span class="blank good">' + h(word) + '</span>';
   else w = '<span class="blank filled">' + h(word) + '</span>';
