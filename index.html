@@ -284,6 +284,7 @@ function clearSession(){
   S.student = null; S.code = null;
   try{ localStorage.removeItem('im_student'); }catch(e){}
 }
+function lines(s){ return String(s==null?'':s).split('\n').map(function(l){ return '<p>'+rich(l)+'</p>'; }).join(''); }
 function sentHTML(prompt, word, mode){
   var p = String(prompt||''), m = p.match(/_{2,}/);
   if(!m) return null;
@@ -589,7 +590,7 @@ function drawCorrection(){
     '</div>';
   if(rule){
     body += '<div class="voice"><div class="who">مستر إسلام بيقولك:</div>' +
-      '<p>'+rich(rule.explanation_ar)+'</p>' +
+      lines(rule.explanation_ar) +
       '<div class="rulechip">القاعدة: '+h(rule.title_ar)+'</div>' +
       (rule.audio_url ? '<audio controls preload="none" src="'+h(rule.audio_url)+'"></audio>' : '') +
     '</div>';
